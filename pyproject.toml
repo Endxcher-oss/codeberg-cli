@@ -21,6 +21,7 @@ dependencies = [
     "xclif>=0.4.3",
     "httpx",
     "tomlkit",
+    "platformdirs",
 ]
 
 [project.urls]

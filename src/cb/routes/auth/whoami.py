@@ -5,11 +5,10 @@ from xclif import command
 
 
 @command("whoami")
-def _() -> None:
+def cmd() -> None:
     """Print the current authenticated user's username."""
     client = require_client()
     user = client.get("/user")
     print(user["login"])
 
 
-cmd = _

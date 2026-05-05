@@ -9,7 +9,7 @@ from xclif import Arg, Option, command
 
 
 @command("view")
-def _(
+def cmd(
     id: Annotated[int, Arg(description="Release ID")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
@@ -48,4 +48,3 @@ def _(
             size_str = f"{size / 1024:.1f} KB" if size < 1024 * 1024 else f"{size / 1024 / 1024:.1f} MB"
             rich.print(f"  [dim]-[/dim] {asset['name']} ({size_str})")
 
-cmd = _

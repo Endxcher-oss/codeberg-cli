@@ -9,7 +9,7 @@ from xclif import Option, command
 
 
 @command("list", "ls")
-def _(
+def cmd(
     limit: Annotated[int, Option(description="Maximum releases to show", name="limit")] = 30,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
@@ -40,4 +40,3 @@ def _(
         )
     rich.print(table)
 
-cmd = _

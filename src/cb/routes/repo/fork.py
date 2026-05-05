@@ -8,7 +8,7 @@ from xclif import Option, Arg, command
 
 
 @command("fork")
-def _(
+def cmd(
     repo: Annotated[str, Option(description="Repository to fork")] = "",
 ) -> None:
     """Fork a repository."""
@@ -26,4 +26,3 @@ def _(
     rich.print(f"[bold green]Forked[/bold green] {repo} -> [bold]{fork_name}[/bold]")
 
 
-cmd = _

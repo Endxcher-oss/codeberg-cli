@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("delete", "rm")
-def _(
+def cmd(
     repo: Annotated[str, Option(description="Repository to delete")] = "",
     yes: Annotated[bool, Option(description="Skip confirmation", name="yes")] = False,
 ) -> None:
@@ -33,4 +33,3 @@ def _(
     rich.print(f"[bold green]Deleted[/bold green] {repo}")
 
 
-cmd = _

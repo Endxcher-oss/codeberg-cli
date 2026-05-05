@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("reopen")
-def _(
+def cmd(
     id: Annotated[int, Arg(description="Issue number")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
@@ -26,4 +26,3 @@ def _(
     rich.print(f"[bold green]Reopened[/bold green] #{id} in {repo}")
 
 
-cmd = _

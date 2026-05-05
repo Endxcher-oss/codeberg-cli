@@ -1,13 +1,12 @@
 from pathlib import Path
 
 import tomlkit
+from platformdirs import user_config_path
 
 
 def get_config_path() -> Path:
     """Return the config directory for cb."""
-    xdg = Path.home() / ".config" / "cb"
-    xdg.mkdir(parents=True, exist_ok=True)
-    return xdg
+    return user_config_path("cb", ensure_exists=False)
 
 
 def config_file_path() -> Path:
@@ -26,5 +25,5 @@ def load_config() -> dict:
 def save_config(data: dict) -> None:
     """Save config to ~/.config/cb/config.toml."""
     path = config_file_path()
-    get_config_path().mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(tomlkit.dumps(data))

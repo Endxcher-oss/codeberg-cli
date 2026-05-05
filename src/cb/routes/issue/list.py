@@ -9,7 +9,7 @@ from xclif import Option, command
 
 
 @command("list", "ls")
-def _(
+def cmd(
     state: Annotated[str, Option(description="Filter by state: open, closed", name="state")] = "open",
     label: Annotated[str, Option(description="Filter by label", name="label")] = "",
     limit: Annotated[int, Option(description="Maximum issues to show", name="limit")] = 30,
@@ -47,4 +47,3 @@ def _(
     rich.print(table)
 
 
-cmd = _

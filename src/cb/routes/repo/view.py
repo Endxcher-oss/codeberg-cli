@@ -10,7 +10,7 @@ from xclif import Arg, Option, command
 
 
 @command("view")
-def _(
+def cmd(
     repo: Annotated[str, Option(description="Repository in owner/repo format")] = "",
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
 ) -> None:
@@ -39,4 +39,3 @@ def _(
     rich.print(f"  [dim]URL:[/dim] https://codeberg.org/{repo}")
 
 
-cmd = _

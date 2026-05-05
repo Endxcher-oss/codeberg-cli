@@ -8,8 +8,9 @@ import tomlkit
 from cb.config import load_config, save_config, get_config_path
 
 
-def test_load_config_not_found():
+def test_load_config_not_found(monkeypatch, tmp_path):
     """Loading config from non-existent dir returns default."""
+    monkeypatch.setattr("cb.config.get_config_path", lambda: tmp_path / "cb")
     config = load_config()
     assert config == {}
 
@@ -22,6 +23,6 @@ def test_save_and_load_config(monkeypatch, tmp_path):
 
 
 def test_get_config_path():
-    """get_config_path returns $XDG_CONFIG_HOME/cb or ~/.config/cb."""
+    """get_config_path returns the config directory path without side effects."""
     path = get_config_path()
     assert str(path).endswith("/cb")

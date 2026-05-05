@@ -9,7 +9,7 @@ from xclif import Arg, Option, command
 
 
 @command("view")
-def _(
+def cmd(
     id: Annotated[int, Arg(description="PR number")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
@@ -40,4 +40,3 @@ def _(
         rich.print(pr["body"])
 
 
-cmd = _

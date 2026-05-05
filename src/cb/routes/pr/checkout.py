@@ -9,7 +9,7 @@ from xclif import Arg, Option, command
 
 
 @command("checkout", "co")
-def _(
+def cmd(
     id: Annotated[int, Arg(description="PR number")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
@@ -40,4 +40,3 @@ def _(
     rich.print(f"[bold green]Checked out[/bold green] PR #{id} as [bold]{branch}[/bold]")
 
 
-cmd = _

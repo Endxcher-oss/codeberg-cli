@@ -5,7 +5,7 @@ from xclif import command
 
 
 @command("logout")
-def _() -> None:
+def cmd() -> None:
     """Remove stored Codeberg credentials."""
     path = config_file_path()
     if path.exists():
@@ -15,4 +15,3 @@ def _() -> None:
         rich.print("[dim]Not logged in.[/dim]")
 
 
-cmd = _

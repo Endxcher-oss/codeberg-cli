@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("create")
-def _(
+def cmd(
     tag: Annotated[str, Arg(description="Git tag for the release")],
     title: Annotated[str, Option(description="Release title", name="title")] = "",
     notes: Annotated[str, Option(description="Release notes", name="notes")] = "",
@@ -38,4 +38,3 @@ def _(
     rich.print(f"[bold green]Created release[/bold green] {result.get('name', tag)}")
     rich.print(f"[dim]https://codeberg.org/{repo}/releases/tag/{tag}[/dim]")
 
-cmd = _

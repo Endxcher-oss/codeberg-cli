@@ -7,7 +7,7 @@ from xclif import Arg, command
 
 
 @command("clone")
-def _(
+def cmd(
     repo: Annotated[str, Arg(description="Repository in owner/repo format")],
 ) -> None:
     """Clone a Codeberg repository."""
@@ -19,4 +19,3 @@ def _(
         return 1
 
 
-cmd = _

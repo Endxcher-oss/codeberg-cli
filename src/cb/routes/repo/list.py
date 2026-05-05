@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("list", "ls")
-def _(
+def cmd(
     owner: Annotated[str, Option(description="Owner (user or org)")] = "",
     limit: Annotated[int, Option(description="Maximum number of repos", name="limit")] = 30,
 ) -> None:
@@ -34,4 +34,3 @@ def _(
     rich.print(table)
 
 
-cmd = _

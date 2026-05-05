@@ -10,7 +10,7 @@ from xclif import Arg, Option, command
 
 
 @command("upload")
-def _(
+def cmd(
     id: Annotated[int, Arg(description="Release ID")],
     file: Annotated[str, Arg(description="File to upload")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
@@ -49,4 +49,3 @@ def _(
         rich.print(f"[bold red]Error:[/bold red] {response.status_code} {msg}")
         return 1
 
-cmd = _

@@ -7,7 +7,7 @@ from xclif import Arg, Option, command
 
 
 @command("create")
-def _(
+def cmd(
     name: Annotated[str, Arg(description="Repository name")],
     org: Annotated[str, Option(description="Organization to create repo under", name="org")] = "",
     description: Annotated[str, Option(description="Repository description")] = "",
@@ -33,4 +33,3 @@ def _(
     rich.print(f"[bold green]Created repository[/bold green] {repo_url}")
 
 
-cmd = _

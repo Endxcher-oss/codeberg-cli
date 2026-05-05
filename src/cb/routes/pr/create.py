@@ -10,7 +10,7 @@ from xclif import Option, command
 
 
 @command("create")
-def _(
+def cmd(
     title: Annotated[str, Option(description="PR title", name="title")] = "",
     body: Annotated[str, Option(description="PR body", name="body")] = "",
     base: Annotated[str, Option(description="Base branch", name="base")] = "",
@@ -66,4 +66,3 @@ def _(
     rich.print(f"[dim]https://codeberg.org/{repo}/pulls/{result['number']}[/dim]")
 
 
-cmd = _
