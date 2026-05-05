@@ -4,7 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/codeberg-cli)](https://pypi.org/project/codeberg-cli)
 [![PyPI - License](https://img.shields.io/pypi/l/codeberg-cli)](#license)
 
-`cb` is a native CLI for [Codeberg](https://codeberg.org) (a [Forgejo](https://forgejo.org) instance) — think `gh` for Codeberg. Built with [Xclif](https://xclif.readthedocs.io).
+`cb` is a CLI for [Codeberg](https://codeberg.org) (a [Forgejo](https://forgejo.org) instance) — think `gh` for Codeberg. It also works with any Forgejo instance. Built with [Xclif](https://xclif.readthedocs.io).
 
 ```text
 # One-time setup
@@ -60,12 +60,11 @@ Token stored in `$XDG_CONFIG_HOME/codeberg-cli/config.toml` (managed by `cb auth
 View or change config:
 
 ```bash
-cb config path          # Show config file location
-cb config get           # Print all config values
-cb config set base_url "https://codeberg.org/api/v1"   # Point at any Forgejo instance
+cb config path  # Show config file location
+cb config get   # Print all config values
+cb config set base_url "https://codeberg.org/api/v1"     # Codeberg (default)
+cb config set base_url "https://git.example.com/api/v1"  # Self-hosted Forgejo
 ```
-
-`cb` works with any Forgejo instance — just set `base_url` to the instance's API root (e.g. `https://codeberg.org/api/v1`).
 
 ## Comparison
 
