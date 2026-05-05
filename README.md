@@ -1,7 +1,10 @@
 # cb — A Codeberg CLI
 
-`cb` is a native CLI for [Codeberg](https://codeberg.org) (a [Forgejo](https://forgejo.org) instance).  
-Think `gh` for Codeberg. Built with [Xclif](https://xclif.readthedocs.io).
+[![CI](https://github.com/ThatXliner/cb/actions/workflows/ci.yml/badge.svg)](https://github.com/ThatXliner/cb/actions/workflows/ci.yml) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/cb-cli)](https://pypi.org/project/cb-cli)
+[![PyPI](https://img.shields.io/pypi/v/cb-cli)](https://pypi.org/project/cb-cli)
+[![PyPI - License](https://img.shields.io/pypi/l/cb-cli)](#license)
+
+`cb` is a native CLI for [Codeberg](https://codeberg.org) (a [Forgejo](https://forgejo.org) instance) — think `gh` for Codeberg. Built with [Xclif](https://xclif.readthedocs.io).
 
 ```text
 # One-time setup
