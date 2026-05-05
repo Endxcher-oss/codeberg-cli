@@ -86,7 +86,7 @@ cb config set base_url "https://git.example.com/api/v1"  # Self-hosted Forgejo
 | Org/team mgmt | — | yes | — |
 | Install | `pip install codeberg-cli` | prebuilt binaries | `cargo install codeberg-cli` |
 
-**Choose `fj`** if you self-host Forgejo or need org/team management or Actions workflows. **Choose `berg`** if you want a Rust binary with notifications. **Choose `cb`** if you want a minimal, readable Python CLI — it's the only one that uploads release assets, the only one with a raw API command, and the most fully-featured for everyday issue/PR/repo workflows.
+**Choose `fj`** if you self-host Forgejo or need org/team management or Actions workflows. **Choose `berg`** if you want your tools to be written in Rust. **Choose `cb`** if you want a minimal, readable Python CLI — it's the only one that uploads release assets, the only one with a raw API command, and the most fully-featured for everyday issue/PR/repo workflows. We will be actively working on making ours the most feature complete, just open an issue!
 
 ## License
 
