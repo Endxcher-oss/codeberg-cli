@@ -4,13 +4,13 @@ import rich
 from rich.table import Table
 
 from cb.helpers import require_client
-from xclif import Arg, Option, command
+from xclif import Option, command
 
 
 @command("list", "ls")
 def _(
     owner: Annotated[str, Option(description="Owner (user or org)")] = "",
-    limit: Annotated[int, Option(description="Maximum number of repos", name="limit")] = 30,
+    limit: Annotated[int, Option(description="Maximum number of repos")] = 30,
 ) -> None:
     """List repositories for a user or organization."""
     client = require_client()

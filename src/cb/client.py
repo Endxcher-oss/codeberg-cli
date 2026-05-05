@@ -1,4 +1,5 @@
 import httpx
+from rich.status import Status
 
 
 BASE_URL = "https://codeberg.org/api/v1"
@@ -19,7 +20,7 @@ class Client:
         }
         if token:
             headers["Authorization"] = f"Bearer {token}"
-        self._client = httpx.Client(base_url=BASE_URL, headers=headers)
+        self._client = httpx.Client(base_url=BASE_URL, headers=headers, timeout=30.0)
 
     def get(self, path: str, params: dict | None = None) -> dict | list:
         return self._request("GET", path, params=params)
@@ -34,7 +35,8 @@ class Client:
         self._request("DELETE", path)
 
     def _request(self, method: str, path: str, **kwargs) -> dict | list | None:
-        response = self._client.request(method, path, **kwargs)
+        with Status(f"{method} {path}..."):
+            response = self._client.request(method, path, **kwargs)
         if not response.is_success:
             msg = response.json().get("message", "unknown error") if response.text else "unknown error"
             raise ClientError(f"{response.status_code} {msg}")
