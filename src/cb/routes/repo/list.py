@@ -16,9 +16,9 @@ def _(
     client = require_client()
 
     if owner:
-        repos = client.get(f"/users/{owner}/repos", params={"limit": limit, "page": 1})
+        repos = client.get(f"/users/{owner}/repos", params={"limit": limit, "page": 1}, action=f"Fetching {owner}'s repositories")
     else:
-        repos = client.get("/user/repos", params={"limit": limit, "page": 1})
+        repos = client.get("/user/repos", params={"limit": limit, "page": 1}, action="Fetching your repositories")
 
     if not repos:
         rich.print("[dim]No repositories found.[/dim]")

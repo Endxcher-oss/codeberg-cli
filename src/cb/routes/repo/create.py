@@ -37,11 +37,11 @@ def _(
     }
 
     if org:
-        result = client.post(f"/orgs/{org}/repos", data=data)
+        result = client.post(f"/orgs/{org}/repos", data=data, action=f"Creating repository in {org}")
         owner = org
         repo_url = f"https://codeberg.org/{org}/{name}"
     else:
-        result = client.post("/user/repos", data=data)
+        result = client.post("/user/repos", data=data, action="Creating repository")
         owner = result["owner"]["login"]
         repo_url = f"https://codeberg.org/{owner}/{name}"
 

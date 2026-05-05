@@ -16,7 +16,7 @@ def _(
         token = input("Enter your Codeberg access token: ").strip()
 
     client = Client(token=token)
-    user = client.get("/user")
+    user = client.get("/user", action="Verifying token")
     save_config({"token": token})
     rich.print(f"[bold green]Logged in as[/bold green] [bold]{user['login']}[/bold]")
 

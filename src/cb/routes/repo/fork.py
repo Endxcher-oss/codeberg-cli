@@ -21,7 +21,7 @@ def _(
             return 1
         repo = inferred
 
-    result = client.post(f"/repos/{repo}/forks")
+    result = client.post(f"/repos/{repo}/forks", action=f"Forking {repo}")
     fork_name = result.get("full_name", f"{result['owner']['login']}/{result['name']}")
     rich.print(f"[bold green]Forked[/bold green] {repo} -> [bold]{fork_name}[/bold]")
 

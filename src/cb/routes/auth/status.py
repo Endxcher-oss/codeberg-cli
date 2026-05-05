@@ -13,7 +13,7 @@ def _() -> None:
         rich.print("Run [bold]cb auth login[/bold] to authenticate.")
         return
 
-    user = client.get("/user")
+    user = client.get("/user", action="Checking authentication")
     rich.print(f"Logged in to [cyan]Codeberg[/cyan] as [bold]{user['login']}[/bold]")
     rich.print(f"  User ID: {user['id']}")
     rich.print(f"  Full Name: {user.get('full_name', '(not set)')}")
