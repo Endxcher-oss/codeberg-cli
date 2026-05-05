@@ -1,5 +1,21 @@
-from codeberg_cli.client import Client, ClientError
+from codeberg_cli.client import Client, ClientError, DEFAULT_BASE_URL
 from codeberg_cli.config import load_config
+
+
+def get_base_url() -> str:
+    """Get the API base URL from cascading CLI context or default."""
+    from xclif.context import get_context
+
+    try:
+        ctx = get_context()
+        return ctx.get("base_url", DEFAULT_BASE_URL)
+    except RuntimeError:
+        return DEFAULT_BASE_URL
+
+
+def get_web_base_url() -> str:
+    """Derive the web UI base URL from the API base URL."""
+    return get_base_url().rsplit("/api/v1", 1)[0]
 
 
 def get_authenticated_client(base_url: str | None = None) -> Client | None:
@@ -8,7 +24,7 @@ def get_authenticated_client(base_url: str | None = None) -> Client | None:
     token = config.get("token")
     if not token:
         return None
-    return Client(token=token, base_url=base_url)
+    return Client(token=token, base_url=base_url or get_base_url())
 
 
 def require_client(base_url: str | None = None) -> Client:
@@ -16,5 +32,6 @@ def require_client(base_url: str | None = None) -> Client:
     client = get_authenticated_client(base_url=base_url)
     if client is None:
         from xclif.errors import UsageError
+
         raise UsageError("Not logged in. Run 'cb auth login' first.")
     return client

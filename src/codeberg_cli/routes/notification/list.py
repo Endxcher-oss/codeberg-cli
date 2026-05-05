@@ -4,18 +4,16 @@ import rich
 from rich.table import Table
 
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from xclif import Option, command
 
 
 @command("list", "ls")
 def _(
     limit: Annotated[int, Option(description="Maximum notifications to show", name="limit")] = 30,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     all: Annotated[bool, Option(description="Show all notifications, not just unread", name="all")] = False,
 ) -> None:
     """List notifications."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     params: dict = {"limit": limit, "page": 1}
     if not all:

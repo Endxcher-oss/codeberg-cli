@@ -3,9 +3,8 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Arg, Option, WithConfig, command
+from codeberg_cli.helpers import get_web_base_url, require_client
+from xclif import Arg, Option, command
 
 
 @command("create")
@@ -15,11 +14,10 @@ def _(
     notes: Annotated[str, Option(description="Release notes", name="notes")] = "",
     prerelease: Annotated[bool, Option(description="Mark as prerelease", name="prerelease")] = False,
     draft: Annotated[bool, Option(description="Create as draft", name="draft")] = False,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Create a release."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()
@@ -38,5 +36,5 @@ def _(
 
     result = client.post(f"/repos/{repo}/releases", data=data)
     rich.print(f"[bold green]Created release[/bold green] {result.get('name', tag)}")
-    rich.print(f"[dim]https://codeberg.org/{repo}/releases/tag/{tag}[/dim]")
+    rich.print(f"[dim]{get_web_base_url()}/{repo}/releases/tag/{tag}[/dim]")
 

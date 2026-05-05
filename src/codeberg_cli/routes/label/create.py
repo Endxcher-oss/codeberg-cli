@@ -4,8 +4,7 @@ import rich
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Arg, Option, WithConfig, command
+from xclif import Arg, Option, command
 
 
 @command("create")
@@ -13,11 +12,10 @@ def _(
     name: Annotated[str, Arg(description="Label name")],
     color: Annotated[str, Option(description="Label color (hex, e.g. ff0000)")] = "",
     description: Annotated[str, Option(description="Label description", name="description")] = "",
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Create a label."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()

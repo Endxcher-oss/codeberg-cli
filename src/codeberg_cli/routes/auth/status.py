@@ -1,16 +1,13 @@
 import rich
 
-from codeberg_cli.client import DEFAULT_BASE_URL
 from codeberg_cli.helpers import get_authenticated_client
-from xclif import WithConfig, command
+from xclif import command
 
 
 @command("status")
-def _(
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
-) -> None:
+def _() -> None:
     """Show authentication status."""
-    client = get_authenticated_client(base_url=base_url)
+    client = get_authenticated_client()
     if client is None:
         rich.print("[yellow]Not logged in[/yellow]")
         rich.print("Run [bold]cb auth login[/bold] to authenticate.")

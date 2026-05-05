@@ -4,20 +4,18 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Arg, Option, WithConfig, command
+from codeberg_cli.helpers import get_web_base_url, require_client
+from xclif import Arg, Option, command
 
 
 @command("view")
 def _(
     id: Annotated[int, Arg(description="Issue number")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """View an issue."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()
@@ -27,7 +25,7 @@ def _(
         repo = inferred
 
     if web:
-        webbrowser.open(f"https://codeberg.org/{repo}/issues/{id}")
+        webbrowser.open(f"{get_web_base_url()}/{repo}/issues/{id}")
         return
 
     issue = client.get(f"/repos/{repo}/issues/{id}")

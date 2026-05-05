@@ -5,9 +5,8 @@ import rich
 from rich.prompt import Confirm, Prompt
 
 from codeberg_cli.git import get_repo_remote
-from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from codeberg_cli.helpers import get_web_base_url, require_client
+from xclif import Option, command
 
 
 @command("create")
@@ -16,11 +15,10 @@ def _(
     org: Annotated[str, Option(description="Organization to create repo under")] = "",
     description: Annotated[str, Option(description="Repository description")] = "",
     private: Annotated[bool, Option(description="Make repository private")] = False,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     remote: Annotated[bool, Option(description="Add git remote and push")] = False,
 ) -> None:
     """Create a repository."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not name:
         name = Prompt.ask("Repository name", default=Path.cwd().name)
@@ -38,14 +36,15 @@ def _(
         "auto_init": True,
     }
 
+    web = get_web_base_url()
     if org:
         result = client.post(f"/orgs/{org}/repos", data=data, action=f"Creating repository in {org}")
         owner = org
-        repo_url = f"https://codeberg.org/{org}/{name}"
+        repo_url = f"{web}/{org}/{name}"
     else:
         result = client.post("/user/repos", data=data, action="Creating repository")
         owner = result["owner"]["login"]
-        repo_url = f"https://codeberg.org/{owner}/{name}"
+        repo_url = f"{web}/{owner}/{name}"
 
     rich.print(f"[bold green]Created repository[/bold green] {repo_url}")
 
@@ -64,7 +63,7 @@ def _(
 
         try:
             subprocess.run(
-                ["git", "remote", "add", "origin", f"https://codeberg.org/{owner}/{name}.git"],
+                ["git", "remote", "add", "origin", f"{web}/{owner}/{name}.git"],
                 capture_output=True, text=True, check=True, cwd=cwd,
             )
             rich.print("[dim]Added remote 'origin'[/dim]")

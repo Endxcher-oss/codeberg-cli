@@ -5,8 +5,7 @@ from rich.table import Table
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from xclif import Option, command
 
 
 @command("list", "ls")
@@ -14,11 +13,10 @@ def _(
     state: Annotated[str, Option(description="Filter by state: open, closed", name="state")] = "open",
     label: Annotated[str, Option(description="Filter by label", name="label")] = "",
     limit: Annotated[int, Option(description="Maximum issues to show", name="limit")] = 30,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """List issues."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()

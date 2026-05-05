@@ -29,6 +29,11 @@ class Client:
             headers["Authorization"] = f"Bearer {token}"
         self._client = httpx.Client(base_url=base_url or DEFAULT_BASE_URL, headers=headers, timeout=30.0)
 
+    @property
+    def base_url(self) -> str:
+        """The API base URL used by this client."""
+        return str(self._client.base_url)
+
     def get(
         self, path: str, params: dict | None = None, action: str | None = None
     ) -> dict | list:
@@ -50,10 +55,14 @@ class Client:
     def _request(
         self, method: str, path: str, action: str | None = None, **kwargs
     ) -> dict | list | None:
-        ctx = get_context()
+        try:
+            ctx = get_context()
+            verbosity = ctx.verbosity
+        except RuntimeError:
+            verbosity = 0
         label = action or (
             f"{method} {path}"
-            if ctx.verbosity >= 2
+            if verbosity >= 2
             else f"{_VERBS.get(method, method)} {path.split('/')[-1]}"
         )
         with Status(f"{label}..."):

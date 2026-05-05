@@ -5,18 +5,16 @@ from rich.table import Table
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from xclif import Option, command
 
 
 @command("list", "ls")
 def _(
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     limit: Annotated[int, Option(description="Maximum labels to show", name="limit")] = 30,
 ) -> None:
     """List labels for a repository."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()

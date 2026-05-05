@@ -4,20 +4,18 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Arg, Option, WithConfig, command
+from codeberg_cli.helpers import get_web_base_url, require_client
+from xclif import Arg, Option, command
 
 
 @command("view")
 def _(
     id: Annotated[int, Arg(description="Release ID")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """View a release."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()
@@ -29,7 +27,7 @@ def _(
     release = client.get(f"/repos/{repo}/releases/{id}")
 
     if web:
-        webbrowser.open(release.get("html_url", f"https://codeberg.org/{repo}/releases/tag/{release['tag_name']}"))
+        webbrowser.open(release.get("html_url", f"{get_web_base_url()}/{repo}/releases/tag/{release['tag_name']}"))
         return
 
     rich.print(f"[bold]{release.get('name', release['tag_name'])}[/bold]")

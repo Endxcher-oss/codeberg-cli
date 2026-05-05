@@ -4,17 +4,15 @@ import rich
 from rich.markup import escape
 
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from xclif import Option, command
 
 
 @command("view")
 def _(
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     username: Annotated[str, Option(description="Username (defaults to authenticated user)", name="username")] = "",
 ) -> None:
     """View a user's profile (defaults to the authenticated user)."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     user = client.get(f"/users/{username}" if username else "/user")
 

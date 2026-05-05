@@ -4,18 +4,16 @@ import rich
 from rich.table import Table
 
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Option, WithConfig, command
+from xclif import Option, command
 
 
 @command("list", "ls")
 def _(
     owner: Annotated[str, Option(description="Owner (user or org)")] = "",
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     limit: Annotated[int, Option(description="Maximum number of repos")] = 30,
 ) -> None:
     """List repositories for a user or organization."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if owner:
         repos = client.get(f"/users/{owner}/repos", params={"limit": limit, "page": 1}, action=f"Fetching {owner}'s repositories")

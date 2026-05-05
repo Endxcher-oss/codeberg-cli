@@ -3,6 +3,7 @@ from typing import Annotated
 
 import rich
 
+from codeberg_cli.helpers import get_web_base_url
 from xclif import Arg, command
 
 
@@ -10,8 +11,8 @@ from xclif import Arg, command
 def _(
     repo: Annotated[str, Arg(description="Repository in owner/repo format")],
 ) -> None:
-    """Clone a Codeberg repository."""
-    url = f"https://codeberg.org/{repo}.git"
+    """Clone a repository."""
+    url = f"{get_web_base_url()}/{repo}.git"
     rich.print(f"Cloning [cyan]{repo}[/cyan]...")
     result = subprocess.run(["git", "clone", url])
     if result.returncode != 0:

@@ -4,8 +4,7 @@ import rich
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from codeberg_cli.client import DEFAULT_BASE_URL
-from xclif import Arg, Option, WithConfig, command
+from xclif import Arg, Option, command
 
 
 @command("edit")
@@ -13,11 +12,10 @@ def _(
     id: Annotated[int, Arg(description="Issue number")],
     title: Annotated[str, Option(description="New title", name="title")] = "",
     body: Annotated[str, Option(description="New body", name="body")] = "",
-    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Edit an issue's title or body."""
-    client = require_client(base_url=base_url)
+    client = require_client()
 
     if not repo:
         inferred = infer_repo()
