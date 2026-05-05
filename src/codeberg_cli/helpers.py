@@ -3,19 +3,27 @@ from codeberg_cli.config import load_config
 
 
 def get_base_url() -> str:
-    """Get the API base URL from cascading CLI context or default."""
+    """Get the web base URL from cascading CLI context or default."""
     from xclif.context import get_context
 
     try:
         ctx = get_context()
-        return ctx.get("base_url", DEFAULT_BASE_URL)
+        raw = ctx.get("base_url", DEFAULT_BASE_URL)
     except RuntimeError:
-        return DEFAULT_BASE_URL
+        raw = DEFAULT_BASE_URL
+
+    # Normalize: ensure scheme, strip API path suffix for backward compat
+    if "://" not in raw:
+        raw = "https://" + raw
+    raw = raw.rstrip("/")
+    if raw.endswith("/api/v1"):
+        raw = raw[:-7]
+    return raw
 
 
 def get_web_base_url() -> str:
     """Derive the web UI base URL from the API base URL."""
-    return get_base_url().rsplit("/api/v1", 1)[0]
+    return get_base_url()
 
 
 def get_authenticated_client(base_url: str | None = None) -> Client | None:

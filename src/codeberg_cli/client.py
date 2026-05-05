@@ -2,7 +2,7 @@ import httpx
 from rich.status import Status
 from xclif.context import get_context
 
-DEFAULT_BASE_URL = "https://codeberg.org/api/v1"
+DEFAULT_BASE_URL = "https://codeberg.org"
 
 _VERBS = {
     "GET": "Fetching",
@@ -27,7 +27,13 @@ class Client:
         }
         if token:
             headers["Authorization"] = f"Bearer {token}"
-        self._client = httpx.Client(base_url=base_url or DEFAULT_BASE_URL, headers=headers, timeout=30.0)
+        raw = base_url or DEFAULT_BASE_URL
+        if "://" not in raw:
+            raw = "https://" + raw
+        raw = raw.rstrip("/")
+        if not raw.endswith("/api/v1"):
+            raw += "/api/v1"
+        self._client = httpx.Client(base_url=raw, headers=headers, timeout=30.0)
 
     @property
     def base_url(self) -> str:
