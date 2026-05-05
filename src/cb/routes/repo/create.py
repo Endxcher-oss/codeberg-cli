@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Annotated
 
 import rich
+from rich.prompt import Confirm, Prompt
 
 from cb.git import get_repo_remote
 from cb.helpers import require_client
@@ -10,7 +11,7 @@ from xclif import Option, command
 
 @command("create")
 def _(
-    name: Annotated[str, Option(description="Repository name (default: current directory name)")] = "",
+    name: Annotated[str, Option(description="Repository name")] = "",
     org: Annotated[str, Option(description="Organization to create repo under")] = "",
     description: Annotated[str, Option(description="Repository description")] = "",
     private: Annotated[bool, Option(description="Make repository private")] = False,
@@ -20,7 +21,13 @@ def _(
     client = require_client()
 
     if not name:
-        name = Path.cwd().name
+        name = Prompt.ask("Repository name", default=Path.cwd().name)
+        if not description:
+            description = Prompt.ask("Description", default="")
+        private = not Confirm.ask("Public repository?", default=True)
+        is_git = Path.cwd().joinpath(".git").exists()
+        if is_git and not get_repo_remote(Path.cwd()):
+            remote = Confirm.ask("Add remote and push to Codeberg?", default=True)
 
     data = {
         "name": name,
