@@ -154,4 +154,4 @@ There are two other CLI tools you can use with Codeberg:
 
 ## License
 
-Unlicense — public domain.
+MIT
