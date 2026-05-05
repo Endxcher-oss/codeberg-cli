@@ -8,8 +8,10 @@ def test_repo_commands_are_commands():
     from codeberg_cli.routes.repo.view import _ as view_cmd
     from codeberg_cli.routes.repo.fork import _ as fork_cmd
     from codeberg_cli.routes.repo.delete import _ as delete_cmd
+    from codeberg_cli.routes.repo.star import _ as star_cmd
+    from codeberg_cli.routes.repo.unstar import _ as unstar_cmd
 
-    for cmd in [create_cmd, clone_cmd, list_cmd, view_cmd, fork_cmd, delete_cmd]:
+    for cmd in [create_cmd, clone_cmd, list_cmd, view_cmd, fork_cmd, delete_cmd, star_cmd, unstar_cmd]:
         assert isinstance(cmd, Command)
 
 

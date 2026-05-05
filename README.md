@@ -48,82 +48,9 @@ cb repo clone ThatXliner/cb
 
 # Open an issue
 cb issue create --title "suggestion" --body "what about..."
-```
 
-## Commands
-
-### `cb auth` — authentication
-
-| Command | Description |
-|---------|-------------|
-| `login` | Store a Codeberg access token |
-| `logout` | Remove stored credentials |
-| `status` | Show login state |
-| `whoami` | Print current username |
-
-### `cb repo` — repositories
-
-Infer `owner/repo` from `git remote origin`. Override with `--repo`.
-
-| Command | Description |
-|---------|-------------|
-| `create` | Create a repo (`--org`, `--private`, `--description`) |
-| `list` | List repos for a user or org |
-| `clone` | Clone via `git clone` |
-| `view` | Show repo details (`--web` to open browser) |
-| `fork` | Fork a repo |
-| `delete` | Delete a repo (requires confirmation) |
-
-### `cb label` — labels
-
-| Command | Description |
-|---------|-------------|
-| `list` (alias: `ls`) | List repo labels |
-| `create` | Create a label (`--color`, `--description`) |
-| `delete` | Delete a label by ID |
-
-### `cb milestone` — milestones
-
-| Command | Description |
-|---------|-------------|
-| `list` (alias: `ls`) | List milestones (`--state`) |
-| `create` | Create a milestone (`--description`, `--due-on`) |
-
-### `cb issue` — issues
-
-| Command | Description |
-|---------|-------------|
-| `create` | Create an issue (`--labels`, omit `--body` to open stdin) |
-| `list` | List issues (`--state`, `--label`, `--limit`) |
-| `view` | View an issue with comments (`--web`) |
-| `close` | Close an issue |
-| `reopen` | Reopen a closed issue |
-
-### `cb pr` — pull requests
-
-| Command | Description |
-|---------|-------------|
-| `create` | Open a PR (omit `--body` to open `$EDITOR`) |
-| `list` | List PRs (alias: `ls`) |
-| `view` | View a PR (`--web`) |
-| `merge` | Merge with `--style merge|rebase|squash` |
-| `checkout` | Fetch and checkout a PR locally (alias: `co`) |
-| `close` | Close without merging |
-
-### `cb release` — releases
-
-| Command | Description |
-|---------|-------------|
-| `create` | Tag a release (`--prerelease`, `--draft`) |
-| `list` | List releases |
-| `view` | View a release (`--web`) |
-| `upload` | Attach a file to a release |
-
-### `cb api` — raw API access
-
-```bash
-cb api GET /version
-cb api POST /repos/owner/repo/issues --data '{"title": "hi"}'
+# See everything you can do
+cb --help
 ```
 
 ## Config
@@ -132,25 +59,24 @@ Token stored in `$XDG_CONFIG_HOME/cb/config.toml` (managed by `cb auth login` / 
 
 ## Comparison
 
-There are two other CLI tools you can use with Codeberg:
-
 | | **cb** | **fj** (forgejo-cli) | **berg** (codeberg-cli) |
 |---|---|---|---|
 | Language | Python | Rust | Rust |
 | Codeberg-native | Yes (targets `codeberg.org/api/v1`) | Generic (any Forgejo instance) | Yes |
-| Issues | create, list, view, close, reopen | open, edit, comment, close | yes |
-| Pull requests | create, list, view, merge, checkout, close | create, merge | yes |
+| Issues | create, list, view, close, reopen, comment, edit | open, edit, comment, close | yes |
+| Pull requests | create, list, view, merge, checkout, close, comment, edit | create, merge | yes |
 | Releases | create, list, view, upload | publish | — |
-| Repos | create, list, clone, view, fork, delete | create, edit, star, watch | yes |
+| Repos | create, list, clone, view, fork, delete, star, unstar | create, edit, star, watch | yes |
 | Labels | create, list, delete | — | yes |
 | Milestones | create, list | — | yes |
+| Notifications | list | — | yes |
+| User profiles | view | search, keys | — |
 | Raw API | `cb api GET /path` | — | — |
 | AGit PRs (no-fork) | — | yes | — |
 | Org/team mgmt | — | yes | — |
 | Install | `pip install codeberg-cli` | prebuilt binaries | `cargo install codeberg-cli` |
-| Size | ~300 lines | Rust binary | Rust binary |
 
-**Choose `fj`** if you self-host Forgejo or need org/team management. **Choose `berg`** if you want labels and milestones from a Rust binary. **Choose `cb`** if you want a minimal, readable Python CLI with release management and raw API access — `cb` is also the only one that uploads release assets.
+**Choose `fj`** if you self-host Forgejo or need org/team management or Actions workflows. **Choose `berg`** if you want a Rust binary with notifications. **Choose `cb`** if you want a minimal, readable Python CLI — it's the only one that uploads release assets, the only one with a raw API command, and the most fully-featured for everyday issue/PR/repo workflows.
 
 ## License
 
