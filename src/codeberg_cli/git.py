@@ -1,16 +1,27 @@
-import re
 import subprocess
 from pathlib import Path
+from urllib.parse import urlparse
 
 
 def parse_repo_from_remote(remote_url: str) -> str:
     """Extract owner/repo from a git remote URL."""
     # HTTPS: https://hostname/owner/repo.git
-    # SSH: git@hostname:owner/repo.git
-    m = re.search(r"(?:https?://[^/]+/|git@[^:]+:)(.+?)(?:\.git)?/?$", remote_url)
-    if m:
-        return m.group(1)
-    raise ValueError(f"Could not parse repo from remote: {remote_url}")
+    parsed = urlparse(remote_url)
+    if parsed.scheme in ("http", "https"):
+        path = parsed.path
+    elif "@" in remote_url:
+        # SSH: git@hostname:owner/repo.git
+        path = remote_url.split(":", 1)[1]
+    else:
+        raise ValueError(f"Could not parse repo from remote: {remote_url}")
+
+    path = path.rstrip("/")
+    if path.endswith(".git"):
+        path = path[:-4]
+    owner_repo = path.removeprefix("/")
+    if "/" not in owner_repo:
+        raise ValueError(f"Could not parse repo from remote: {remote_url}")
+    return owner_repo
 
 
 def get_default_branch(cwd: Path) -> str:
