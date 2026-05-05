@@ -1,5 +1,5 @@
 [project]
-name = "cb"
+name = "cb-cli"
 version = "0.1.0"
 description = "A Codeberg CLI"
 readme = "README.md"
