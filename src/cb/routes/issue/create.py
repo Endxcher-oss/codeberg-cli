@@ -11,6 +11,7 @@ from xclif import Option, command
 def _(
     title: Annotated[str, Option(description="Issue title", name="title")] = "",
     body: Annotated[str, Option(description="Issue body", name="body")] = "",
+    labels: Annotated[str, Option(description="Comma-separated label names", name="labels")] = "",
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Create an issue."""
@@ -43,6 +44,8 @@ def _(
     data = {"title": title}
     if body:
         data["body"] = body
+    if labels:
+        data["labels"] = [l.strip() for l in labels.split(",")]
 
     result = client.post(f"/repos/{repo}/issues", data=data)
 

@@ -74,12 +74,27 @@ Infer `owner/repo` from `git remote origin`. Override with `--repo`.
 | `fork` | Fork a repo |
 | `delete` | Delete a repo (requires confirmation) |
 
+### `cb label` — labels
+
+| Command | Description |
+|---------|-------------|
+| `list` (alias: `ls`) | List repo labels |
+| `create` | Create a label (`--color`, `--description`) |
+| `delete` | Delete a label by ID |
+
+### `cb milestone` — milestones
+
+| Command | Description |
+|---------|-------------|
+| `list` (alias: `ls`) | List milestones (`--state`) |
+| `create` | Create a milestone (`--description`, `--due-on`) |
+
 ### `cb issue` — issues
 
 | Command | Description |
 |---------|-------------|
-| `create` | Create an issue (omit `--body` to open `$EDITOR`) |
-| `list` | List issues (filter by `--state`, `--label`, `--author`) |
+| `create` | Create an issue (`--labels`, omit `--body` to open stdin) |
+| `list` | List issues (`--state`, `--label`, `--limit`) |
 | `view` | View an issue with comments (`--web`) |
 | `close` | Close an issue |
 | `reopen` | Reopen a closed issue |
@@ -115,13 +130,27 @@ cb api POST /repos/owner/repo/issues --data '{"title": "hi"}'
 
 Token stored in `$XDG_CONFIG_HOME/cb/config.toml` (managed by `cb auth login` / `cb auth logout`).
 
-## Why cb?
+## Comparison
 
-Codeberg doesn't have an official CLI. Existing tools either target GitHub's API or require generic HTTP wrappers. `cb` is purpose-built:
+There are two other CLI tools you can use with Codeberg:
 
-- **Native Codeberg** — talks to `codeberg.org/api/v1`, handles auth, repo inference, error messages
-- **Minimal** — one binary, no plugins, no daemon
-- **Directory-routed** — commands map to files, adding a subcommand is creating a file
+| | **cb** | **fj** (forgejo-cli) | **berg** (codeberg-cli) |
+|---|---|---|---|
+| Language | Python | Rust | Rust |
+| Codeberg-native | Yes (targets `codeberg.org/api/v1`) | Generic (any Forgejo instance) | Yes |
+| Issues | create, list, view, close, reopen | open, edit, comment, close | yes |
+| Pull requests | create, list, view, merge, checkout, close | create, merge | yes |
+| Releases | create, list, view, upload | publish | — |
+| Repos | create, list, clone, view, fork, delete | create, edit, star, watch | yes |
+| Labels | create, list, delete | — | yes |
+| Milestones | create, list | — | yes |
+| Raw API | `cb api GET /path` | — | — |
+| AGit PRs (no-fork) | — | yes | — |
+| Org/team mgmt | — | yes | — |
+| Install | `pip install cb-cli` | prebuilt binaries | `cargo install codeberg-cli` |
+| Size | ~300 lines | Rust binary | Rust binary |
+
+**Choose `fj`** if you self-host Forgejo or need org/team management. **Choose `berg`** if you want labels and milestones from a Rust binary. **Choose `cb`** if you want a minimal, readable Python CLI with release management and raw API access — `cb` is also the only one that uploads release assets.
 
 ## License
 
