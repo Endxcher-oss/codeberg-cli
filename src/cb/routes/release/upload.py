@@ -10,7 +10,7 @@ from xclif import Arg, Option, command
 
 
 @command("upload")
-def cmd(
+def _(
     id: Annotated[int, Arg(description="Release ID")],
     file: Annotated[str, Arg(description="File to upload")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",

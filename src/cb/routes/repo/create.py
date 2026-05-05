@@ -7,7 +7,7 @@ from xclif import Arg, Option, command
 
 
 @command("create")
-def cmd(
+def _(
     name: Annotated[str, Arg(description="Repository name")],
     org: Annotated[str, Option(description="Organization to create repo under", name="org")] = "",
     description: Annotated[str, Option(description="Repository description")] = "",

@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("api")
-def cmd(
+def _(
     method: Annotated[str, Arg(description="HTTP method (GET, POST, PATCH, DELETE)")],
     path: Annotated[str, Arg(description="API path (e.g. /repos/owner/repo)")],
     data: Annotated[str, Option(description="JSON body for POST/PATCH", name="data")] = "",

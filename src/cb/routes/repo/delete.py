@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("delete", "rm")
-def cmd(
+def _(
     repo: Annotated[str, Option(description="Repository to delete")] = "",
     yes: Annotated[bool, Option(description="Skip confirmation", name="yes")] = False,
 ) -> None:

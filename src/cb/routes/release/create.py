@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("create")
-def cmd(
+def _(
     tag: Annotated[str, Arg(description="Git tag for the release")],
     title: Annotated[str, Option(description="Release title", name="title")] = "",
     notes: Annotated[str, Option(description="Release notes", name="notes")] = "",

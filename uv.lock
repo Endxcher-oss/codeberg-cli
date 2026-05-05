@@ -21,6 +21,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
+    { name = "platformdirs" },
     { name = "tomlkit" },
     { name = "xclif" },
 ]
@@ -34,6 +35,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx" },
+    { name = "platformdirs" },
     { name = "tomlkit" },
     { name = "xclif", specifier = ">=0.4.3" },
 ]

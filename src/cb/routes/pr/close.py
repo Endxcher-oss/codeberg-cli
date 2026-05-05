@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("close")
-def cmd(
+def _(
     id: Annotated[int, Arg(description="PR number")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:

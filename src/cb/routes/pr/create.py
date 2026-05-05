@@ -10,7 +10,7 @@ from xclif import Option, command
 
 
 @command("create")
-def cmd(
+def _(
     title: Annotated[str, Option(description="PR title", name="title")] = "",
     body: Annotated[str, Option(description="PR body", name="body")] = "",
     base: Annotated[str, Option(description="Base branch", name="base")] = "",

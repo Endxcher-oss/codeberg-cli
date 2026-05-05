@@ -8,7 +8,7 @@ from xclif import Option, command
 
 
 @command("login")
-def cmd(
+def _(
     token: Annotated[str, Option(description="Codeberg access token", name="token")] = "",
 ) -> None:
     """Authenticate with Codeberg using a personal access token."""

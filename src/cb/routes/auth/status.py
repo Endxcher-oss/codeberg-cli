@@ -5,7 +5,7 @@ from xclif import command
 
 
 @command("status")
-def cmd() -> None:
+def _() -> None:
     """Show authentication status."""
     client = get_authenticated_client()
     if client is None:

@@ -10,7 +10,7 @@ from xclif import Arg, Option, command
 
 
 @command("view")
-def cmd(
+def _(
     repo: Annotated[str, Option(description="Repository in owner/repo format")] = "",
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
 ) -> None:

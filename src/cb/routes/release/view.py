@@ -9,7 +9,7 @@ from xclif import Arg, Option, command
 
 
 @command("view")
-def cmd(
+def _(
     id: Annotated[int, Arg(description="Release ID")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",

@@ -8,7 +8,7 @@ from xclif import Arg, Option, command
 
 
 @command("merge")
-def cmd(
+def _(
     id: Annotated[int, Arg(description="PR number")],
     style: Annotated[str, Option(description="Merge style: merge, rebase, squash", name="style")] = "merge",
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",

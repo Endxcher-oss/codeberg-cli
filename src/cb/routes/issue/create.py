@@ -8,7 +8,7 @@ from xclif import Option, command
 
 
 @command("create")
-def cmd(
+def _(
     title: Annotated[str, Option(description="Issue title", name="title")] = "",
     body: Annotated[str, Option(description="Issue body", name="body")] = "",
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
