@@ -1,0 +1,37 @@
+from typing import Annotated
+
+import rich
+from rich.table import Table
+
+from cb.helpers import require_client
+from xclif import Arg, Option, command
+
+
+@command("list", "ls")
+def _(
+    owner: Annotated[str, Option(description="Owner (user or org)")] = "",
+    limit: Annotated[int, Option(description="Maximum number of repos", name="limit")] = 30,
+) -> None:
+    """List repositories for a user or organization."""
+    client = require_client()
+
+    if owner:
+        repos = client.get(f"/users/{owner}/repos", params={"limit": limit, "page": 1})
+    else:
+        repos = client.get("/user/repos", params={"limit": limit, "page": 1})
+
+    if not repos:
+        rich.print("[dim]No repositories found.[/dim]")
+        return
+
+    table = Table("Name", "Visibility", "Description")
+    for repo in repos:
+        table.add_row(
+            repo["full_name"],
+            "[green]public[/green]" if not repo.get("private") else "[yellow]private[/yellow]",
+            repo.get("description") or "",
+        )
+    rich.print(table)
+
+
+cmd = _
