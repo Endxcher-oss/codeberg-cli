@@ -5,9 +5,9 @@ from pathlib import Path
 
 def parse_repo_from_remote(remote_url: str) -> str:
     """Extract owner/repo from a git remote URL."""
-    # HTTPS: https://codeberg.org/owner/repo.git
-    # SSH: git@codeberg.org:owner/repo.git
-    m = re.search(r"codeberg\.org[:/](.+?)(?:\.git)?/?$", remote_url)
+    # HTTPS: https://hostname/owner/repo.git
+    # SSH: git@hostname:owner/repo.git
+    m = re.search(r"(?:https?://[^/]+/|git@[^:]+:)(.+?)(?:\.git)?/?$", remote_url)
     if m:
         return m.group(1)
     raise ValueError(f"Could not parse repo from remote: {remote_url}")
