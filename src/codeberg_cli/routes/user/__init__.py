@@ -1,1 +1,6 @@
-# Namespace package for user subcommands
+from xclif import command
+
+
+@command("user")
+def _() -> None:
+    """View user profiles on Codeberg."""

@@ -3,4 +3,4 @@ from xclif import command
 
 @command("cb")
 def _() -> None:
-    """A Codeberg CLI."""
+    """Interact with Codeberg or any Forgejo instance — manage repos, issues, PRs, releases, and more."""
