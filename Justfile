@@ -6,7 +6,7 @@ test *args:
 
 # Run tests with coverage report
 cov:
-    uv run pytest --cov=src/cb --cov-report=term-missing
+    uv run pytest --cov=src/codeberg_cli --cov-report=term-missing
 
 # Build the distribution (wheel + sdist)
 build:

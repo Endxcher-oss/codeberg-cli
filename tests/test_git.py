@@ -2,17 +2,17 @@ from pathlib import Path
 
 import pytest
 
-from cb.git import parse_repo_from_remote, get_default_branch
+from codeberg_cli.git import parse_repo_from_remote, get_default_branch
 
 
 def test_parse_https_remote():
-    url = "https://codeberg.org/ThatXliner/cb.git"
-    assert parse_repo_from_remote(url) == "ThatXliner/cb"
+    url = "https://codeberg.org/ThatXliner/codeberg-cli.git"
+    assert parse_repo_from_remote(url) == "ThatXliner/codeberg-cli"
 
 
 def test_parse_ssh_remote():
-    url = "git@codeberg.org:ThatXliner/cb.git"
-    assert parse_repo_from_remote(url) == "ThatXliner/cb"
+    url = "git@codeberg.org:ThatXliner/codeberg-cli.git"
+    assert parse_repo_from_remote(url) == "ThatXliner/codeberg-cli"
 
 
 def test_parse_no_suffix():

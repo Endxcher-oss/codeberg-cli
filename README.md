@@ -1,8 +1,8 @@
 # cb — A Codeberg CLI
 
-[![CI](https://github.com/ThatXliner/cb/actions/workflows/ci.yml/badge.svg)](https://github.com/ThatXliner/cb/actions/workflows/ci.yml) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/cb-cli)](https://pypi.org/project/cb-cli)
-[![PyPI](https://img.shields.io/pypi/v/cb-cli)](https://pypi.org/project/cb-cli)
-[![PyPI - License](https://img.shields.io/pypi/l/cb-cli)](#license)
+[![CI](https://github.com/ThatXliner/cb/actions/workflows/ci.yml/badge.svg)](https://github.com/ThatXliner/cb/actions/workflows/ci.yml) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/codeberg-cli)](https://pypi.org/project/codeberg-cli)
+[![PyPI](https://img.shields.io/pypi/v/codeberg-cli)](https://pypi.org/project/codeberg-cli)
+[![PyPI - License](https://img.shields.io/pypi/l/codeberg-cli)](#license)
 
 `cb` is a native CLI for [Codeberg](https://codeberg.org) (a [Forgejo](https://forgejo.org) instance) — think `gh` for Codeberg. Built with [Xclif](https://xclif.readthedocs.io).
 
@@ -20,13 +20,13 @@ cb release create v0.2.0
 ## Install
 
 ```bash
-pip install cb-cli  # or: uv tool install cb-cli
+pip install codeberg-cli  # or: uv tool install codeberg-cli
 ```
 
 Or from source:
 
 ```bash
-git clone https://codeberg.org/ThatXliner/cb
+git clone https://codeberg.org/ThatXliner/codeberg-cli
 cd cb
 uv tool install .
 ```
@@ -147,7 +147,7 @@ There are two other CLI tools you can use with Codeberg:
 | Raw API | `cb api GET /path` | — | — |
 | AGit PRs (no-fork) | — | yes | — |
 | Org/team mgmt | — | yes | — |
-| Install | `pip install cb-cli` | prebuilt binaries | `cargo install codeberg-cli` |
+| Install | `pip install codeberg-cli` | prebuilt binaries | `cargo install codeberg-cli` |
 | Size | ~300 lines | Rust binary | Rust binary |
 
 **Choose `fj`** if you self-host Forgejo or need org/team management. **Choose `berg`** if you want labels and milestones from a Rust binary. **Choose `cb`** if you want a minimal, readable Python CLI with release management and raw API access — `cb` is also the only one that uploads release assets.

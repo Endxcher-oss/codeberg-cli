@@ -1,0 +1,70 @@
+import httpx
+from rich.status import Status
+from xclif.context import get_context
+
+BASE_URL = "https://codeberg.org/api/v1"
+
+_VERBS = {
+    "GET": "Fetching",
+    "POST": "Creating",
+    "PATCH": "Updating",
+    "DELETE": "Deleting",
+}
+
+
+class ClientError(RuntimeError):
+    """Raised when the API returns a non-2xx status."""
+
+
+class Client:
+    """HTTP client for the Codeberg API."""
+
+    def __init__(self, token: str | None = None) -> None:
+        headers = {
+            "Accept": "application/json",
+            "User-Agent": "codeberg-cli/0.1.0",
+            "Content-Type": "application/json",
+        }
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        self._client = httpx.Client(base_url=BASE_URL, headers=headers, timeout=30.0)
+
+    def get(
+        self, path: str, params: dict | None = None, action: str | None = None
+    ) -> dict | list:
+        return self._request("GET", path, params=params, action=action)
+
+    def post(
+        self, path: str, data: dict | None = None, action: str | None = None
+    ) -> dict | list:
+        return self._request("POST", path, json=data, action=action)
+
+    def patch(
+        self, path: str, data: dict | None = None, action: str | None = None
+    ) -> dict | list:
+        return self._request("PATCH", path, json=data, action=action)
+
+    def delete(self, path: str, action: str | None = None) -> None:
+        self._request("DELETE", path, action=action)
+
+    def _request(
+        self, method: str, path: str, action: str | None = None, **kwargs
+    ) -> dict | list | None:
+        ctx = get_context()
+        label = action or (
+            f"{method} {path}"
+            if ctx.verbosity >= 2
+            else f"{_VERBS.get(method, method)} {path.split('/')[-1]}"
+        )
+        with Status(f"{label}..."):
+            response = self._client.request(method, path, **kwargs)
+        if not response.is_success:
+            msg = (
+                response.json().get("message", "unknown error")
+                if response.text
+                else "unknown error"
+            )
+            raise ClientError(f"{response.status_code} {msg}")
+        if response.status_code == 204:
+            return None
+        return response.json()

@@ -1,5 +1,5 @@
 [project]
-name = "cb-cli"
+name = "codeberg-cli"
 version = "0.1.0"
 description = "A Codeberg CLI"
 readme = "README.md"
@@ -26,19 +26,19 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://codeberg.org/ThatXliner/cb"
-Repository = "https://codeberg.org/ThatXliner/cb"
-Issues = "https://codeberg.org/ThatXliner/cb/issues"
+Homepage = "https://codeberg.org/ThatXliner/codeberg-cli"
+Repository = "https://codeberg.org/ThatXliner/codeberg-cli"
+Issues = "https://codeberg.org/ThatXliner/codeberg-cli/issues"
 
 [project.scripts]
-cb = "cb.__main__:cli"
+cb = "codeberg_cli.__main__:cli"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cb"]
+packages = ["src/codeberg_cli"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,7 +1,7 @@
 import pytest
 from httpx import Request, Response
 
-from cb.client import Client, ClientError
+from codeberg_cli.client import Client, ClientError
 
 
 def test_client_get(httpx_mock):
@@ -49,7 +49,7 @@ def test_client_headers(httpx_mock):
     """Client sends Accept and User-Agent headers."""
     def check_request(request: Request):
         assert request.headers["Accept"] == "application/json"
-        assert request.headers["User-Agent"] == "cb-cli/0.1.0"
+        assert request.headers["User-Agent"] == "codeberg-cli/0.1.0"
         return Response(200, json={})
 
     httpx_mock.add_callback(check_request, url="https://codeberg.org/api/v1/user")
