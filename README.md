@@ -26,7 +26,7 @@ pip install codeberg-cli  # or: uv tool install codeberg-cli
 Or from source:
 
 ```bash
-git clone https://codeberg.org/ThatXliner/codeberg-cli
+git clone https://codeberg.org/ThatXliner/codeberg-cli.git
 cd cb
 uv tool install .
 ```
