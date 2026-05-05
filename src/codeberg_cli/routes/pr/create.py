@@ -6,7 +6,8 @@ import rich
 
 from codeberg_cli.git import get_default_branch, infer_repo
 from codeberg_cli.helpers import require_client
-from xclif import Option, command
+from codeberg_cli.client import DEFAULT_BASE_URL
+from xclif import Option, WithConfig, command
 
 
 @command("create")
@@ -15,10 +16,11 @@ def _(
     body: Annotated[str, Option(description="PR body", name="body")] = "",
     base: Annotated[str, Option(description="Base branch", name="base")] = "",
     head: Annotated[str, Option(description="Head branch (default: current branch)", name="head")] = "",
+    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Create a pull request."""
-    client = require_client()
+    client = require_client(base_url=base_url)
 
     if not repo:
         inferred = infer_repo()

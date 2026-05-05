@@ -5,16 +5,18 @@ from rich.table import Table
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from xclif import Option, command
+from codeberg_cli.client import DEFAULT_BASE_URL
+from xclif import Option, WithConfig, command
 
 
 @command("list", "ls")
 def _(
     limit: Annotated[int, Option(description="Maximum releases to show", name="limit")] = 30,
+    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """List releases."""
-    client = require_client()
+    client = require_client(base_url=base_url)
 
     if not repo:
         inferred = infer_repo()

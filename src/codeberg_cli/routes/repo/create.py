@@ -6,7 +6,8 @@ from rich.prompt import Confirm, Prompt
 
 from codeberg_cli.git import get_repo_remote
 from codeberg_cli.helpers import require_client
-from xclif import Option, command
+from codeberg_cli.client import DEFAULT_BASE_URL
+from xclif import Option, WithConfig, command
 
 
 @command("create")
@@ -15,10 +16,11 @@ def _(
     org: Annotated[str, Option(description="Organization to create repo under")] = "",
     description: Annotated[str, Option(description="Repository description")] = "",
     private: Annotated[bool, Option(description="Make repository private")] = False,
+    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     remote: Annotated[bool, Option(description="Add git remote and push")] = False,
 ) -> None:
     """Create a repository."""
-    client = require_client()
+    client = require_client(base_url=base_url)
 
     if not name:
         name = Prompt.ask("Repository name", default=Path.cwd().name)

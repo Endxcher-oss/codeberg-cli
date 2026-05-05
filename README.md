@@ -55,14 +55,24 @@ cb --help
 
 ## Config
 
-Token stored in `$XDG_CONFIG_HOME/cb/config.toml` (managed by `cb auth login` / `cb auth logout`).
+Token stored in `$XDG_CONFIG_HOME/codeberg-cli/config.toml` (managed by `cb auth login` / `cb auth logout`).
+
+View or change config:
+
+```bash
+cb config path          # Show config file location
+cb config get           # Print all config values
+cb config set base_url "https://codeberg.org/api/v1"   # Point at any Forgejo instance
+```
+
+`cb` works with any Forgejo instance — just set `base_url` to the instance's API root (e.g. `https://codeberg.org/api/v1`).
 
 ## Comparison
 
 | | **cb** | **fj** (forgejo-cli) | **berg** (codeberg-cli) |
 |---|---|---|---|
 | Language | Python | Rust | Rust |
-| Codeberg-native | Yes (targets `codeberg.org/api/v1`) | Generic (any Forgejo instance) | Yes |
+| Multi-instance | Yes (configurable via `cb config set base_url`) | Any Forgejo instance | Yes |
 | Issues | create, list, view, close, reopen, comment, edit | open, edit, comment, close | yes |
 | Pull requests | create, list, view, merge, checkout, close, comment, edit | create, merge | yes |
 | Releases | create, list, view, upload | publish | — |
@@ -72,6 +82,7 @@ Token stored in `$XDG_CONFIG_HOME/cb/config.toml` (managed by `cb auth login` / 
 | Notifications | list | — | yes |
 | User profiles | view | search, keys | — |
 | Raw API | `cb api GET /path` | — | — |
+| Config management | `cb config get/set/path` | — | `berg config` |
 | AGit PRs (no-fork) | — | yes | — |
 | Org/team mgmt | — | yes | — |
 | Install | `pip install codeberg-cli` | prebuilt binaries | `cargo install codeberg-cli` |

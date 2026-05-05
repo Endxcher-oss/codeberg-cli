@@ -2,7 +2,7 @@ import httpx
 from rich.status import Status
 from xclif.context import get_context
 
-BASE_URL = "https://codeberg.org/api/v1"
+DEFAULT_BASE_URL = "https://codeberg.org/api/v1"
 
 _VERBS = {
     "GET": "Fetching",
@@ -19,7 +19,7 @@ class ClientError(RuntimeError):
 class Client:
     """HTTP client for the Codeberg API."""
 
-    def __init__(self, token: str | None = None) -> None:
+    def __init__(self, token: str | None = None, base_url: str | None = None) -> None:
         headers = {
             "Accept": "application/json",
             "User-Agent": "codeberg-cli/0.1.0",
@@ -27,7 +27,7 @@ class Client:
         }
         if token:
             headers["Authorization"] = f"Bearer {token}"
-        self._client = httpx.Client(base_url=BASE_URL, headers=headers, timeout=30.0)
+        self._client = httpx.Client(base_url=base_url or DEFAULT_BASE_URL, headers=headers, timeout=30.0)
 
     def get(
         self, path: str, params: dict | None = None, action: str | None = None

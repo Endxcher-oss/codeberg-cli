@@ -5,17 +5,19 @@ import rich
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from xclif import Arg, Option, command
+from codeberg_cli.client import DEFAULT_BASE_URL
+from xclif import Arg, Option, WithConfig, command
 
 
 @command("view")
 def _(
     id: Annotated[int, Arg(description="Release ID")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
+    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """View a release."""
-    client = require_client()
+    client = require_client(base_url=base_url)
 
     if not repo:
         inferred = infer_repo()

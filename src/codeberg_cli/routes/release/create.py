@@ -4,7 +4,8 @@ import rich
 
 from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import require_client
-from xclif import Arg, Option, command
+from codeberg_cli.client import DEFAULT_BASE_URL
+from xclif import Arg, Option, WithConfig, command
 
 
 @command("create")
@@ -14,10 +15,11 @@ def _(
     notes: Annotated[str, Option(description="Release notes", name="notes")] = "",
     prerelease: Annotated[bool, Option(description="Mark as prerelease", name="prerelease")] = False,
     draft: Annotated[bool, Option(description="Create as draft", name="draft")] = False,
+    base_url: WithConfig[str] = DEFAULT_BASE_URL,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
     """Create a release."""
-    client = require_client()
+    client = require_client(base_url=base_url)
 
     if not repo:
         inferred = infer_repo()
