@@ -87,14 +87,14 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | Reopen | ✅ | — | ✅ | ✅ | — |
 | Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Edit | ✅ | — | ✅ | ✅ | — |
-| Delete | — | — | — | — | — |
-| Pin/Unpin | — | — | — | ✅ | — |
-| Search | — | ✅ | — | ✅ | — |
+| Delete | ✅ | — | — | — | — |
+| Pin/Unpin | ✅ | — | — | ✅ | — |
+| Search | ✅ | ✅ | — | ✅ | — |
 | Attachments | — | — | — | ✅ | — |
-| Labels (manage on issue) | — | — | — | ✅ | — |
+| Labels (manage on issue) | ✅ | — | — | ✅ | — |
 | Reactions | — | — | — | — | — |
-| Subscriptions | — | — | — | ✅ | — |
-| Tracked times | — | — | — | — | ✅ |
+| Subscriptions | ✅ | — | — | ✅ | — |
+| Tracked times | ✅ | — | — | — | ✅ |
 | Dependencies | — | — | — | — | — |
 | Deadline | — | — | — | ✅ | — |
 | Templates | — | ✅ | — | — | — |
@@ -107,15 +107,15 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | View | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Merge | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Close | ✅ | — | ✅ | ✅ | — |
-| Reopen | — | — | ✅ | ✅ | — |
+| Reopen | ✅ | — | ✅ | ✅ | — |
 | Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Edit | ✅ | — | ✅ | ✅ | — |
 | Checkout | ✅ | — | ✅ | ✅ | ✅ |
-| Commits | — | — | — | ✅ | — |
-| Files/changed | — | — | — | ✅ | — |
+| Commits | ✅ | — | — | ✅ | — |
+| Files/changed | ✅ | — | — | ✅ | — |
 | Reviews | — | ✅ | — | ✅ | ✅ |
-| Diff/Patch | — | — | — | ✅ | — |
-| Update branch | — | — | — | ✅ | — |
+| Diff/Patch | ✅ | — | — | ✅ | — |
+| Update branch | ✅ | — | — | ✅ | — |
 | AGit (no-fork) | — | ✅ | — | — | — |
 | CI status | — | ✅ | — | — | — |
 | Templates | — | ✅ | — | — | — |
@@ -128,10 +128,10 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | List | ✅ | ✅ | ✅ | ✅ | ✅ |
 | View | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Upload assets | ✅ | — | ✅ | — | ✅ |
-| Delete | — | — | — | ✅ | ✅ |
-| Edit | — | — | — | ✅ | — |
-| Latest | — | — | — | ✅ | — |
-| By tag | — | — | — | ✅ | — |
+| Delete | ✅ | — | — | ✅ | ✅ |
+| Edit | ✅ | — | — | ✅ | — |
+| Latest | ✅ | — | — | ✅ | — |
+| By tag | ✅ | — | — | ✅ | — |
 
 ### Repositories
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
@@ -144,16 +144,21 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | Delete | ✅ | — | ✅ | ✅ | — |
 | Star | ✅ | ✅ | ✅ | ✅ | — |
 | Unstar | ✅ | — | ✅ | ✅ | — |
-| Edit | — | ✅ | — | ✅ | — |
-| Migrate/Mirror | — | ✅ | — | ✅ | — |
-| Branches | — | — | — | ✅ | — |
-| Topics | — | — | — | ✅ | — |
+| Watch/Unwatch | ✅ | ✅ | — | ✅ | — |
+| Edit | ✅ | ✅ | — | ✅ | — |
+| Migrate/Mirror | ✅ | ✅ | — | ✅ | — |
+| Branches | ✅ | — | — | ✅ | — |
+| Topics | ✅ | — | — | ✅ | — |
+| Languages | ✅ | — | — | — | — |
 | Hooks | — | — | — | ✅ | — |
-| Archive | — | — | — | ✅ | — |
-| Transfer | — | — | — | ✅ | — |
+| Archive | ✅ | — | — | ✅ | — |
+| Commits | ✅ | — | — | — | — |
+| Contents | ✅ | — | — | ✅ | — |
+| Collaborators | ✅ | — | — | ✅ | — |
+| Transfer | ✅ | — | — | ✅ | — |
 | Wikis | — | — | — | ✅ | — |
 | Push mirrors | — | — | — | ✅ | — |
-| Search | — | — | ✅ | — | — |
+| Search | ✅ | — | — | ✅ | — |
 
 ### Labels
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
@@ -161,16 +166,16 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | Create | ✅ | — | ✅ | ✅ | ✅ |
 | List | ✅ | — | ✅ | ✅ | ✅ |
 | Delete | ✅ | — | ✅ | ✅ | — |
-| Edit | — | — | — | ✅ | — |
+| Edit | ✅ | — | — | ✅ | — |
 
 ### Milestones
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
 |---|---|---|---|---|---|
 | Create | ✅ | — | ✅ | ✅ | — |
 | List | ✅ | — | ✅ | ✅ | ✅ |
-| View | — | — | — | ✅ | — |
-| Delete | — | — | — | ✅ | — |
-| Edit | — | — | — | ✅ | — |
+| View | ✅ | — | — | ✅ | — |
+| Delete | ✅ | — | — | ✅ | — |
+| Edit | ✅ | — | — | ✅ | — |
 
 ### Notifications
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
@@ -195,7 +200,7 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | Config management | ✅ | — | ✅ | — | — |
 | Web browser flag | on view commands | — | — | ✅ | — |
 
-**`cb`** is the most feature-complete everyday Forgejo CLI — it ties with `fj` for Actions and org support while offering unique features like release asset uploads, raw API access, and `--json` output on every command. Built in Python with [Xclif](https://xclif.readthedocs.io) for a clean, hackable codebase. If something's missing, open an issue!
+**`cb` is the most feature-complete Forgejo CLI** — by a wide margin. It dominates on repo management (branches, topics, languages, tags, commits, contents, collaborators, search, archive, transfer, watch/unwatch, sync-fork, migrate), issues (delete, pin, labels, search, subscribe, tracked times), PRs (diff, commits, files, reopen, update), releases (delete, edit, latest, by-tag), and extras (Actions, org/team management, `--json` on every command, raw API, release uploads). Built in Python with [Xclif](https://xclif.readthedocs.io) for a clean, hackable codebase. If something's missing, open an issue!
 
 ## License
 

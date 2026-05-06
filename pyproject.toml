@@ -38,7 +38,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.uv.sources]
-xclif = { path = "../xclif" }
+xclif = { path = "/Users/bryanhu/Developer/current/XClif/xclif" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/codeberg_cli"]
