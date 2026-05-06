@@ -1,9 +1,8 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -24,13 +23,20 @@ def _(
         rich.print("[dim]No repositories found.[/dim]")
         return
 
-    table = Table("Name", "Visibility", "Description")
-    for repo in repos:
-        table.add_row(
-            repo["full_name"],
-            "[green]public[/green]" if not repo.get("private") else "[yellow]private[/yellow]",
-            repo.get("description") or "",
-        )
-    rich.print(table)
+    rows = []
+    json_rows = []
+    for r in repos:
+        visibility = "public" if not r.get("private") else "private"
+        rows.append((r["full_name"], visibility, r.get("description") or ""))
+        json_rows.append({
+            "full_name": r["full_name"],
+            "visibility": visibility,
+            "description": r.get("description"),
+            "stars": r.get("stars_count", 0),
+            "forks": r.get("forks_count", 0),
+            "language": r.get("language"),
+        })
+
+    print_table(["Name", "Visibility", "Description"], rows, json_data=json_rows)
 
 

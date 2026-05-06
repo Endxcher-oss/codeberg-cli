@@ -5,8 +5,8 @@ import rich
 from rich.markup import escape
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import get_web_base_url, require_client
-from xclif import Arg, Option, command
+from codeberg_cli.helpers import get_web_base_url, is_json_mode, output, require_client
+from xclif import Option, command
 
 
 @command("view")
@@ -29,6 +29,10 @@ def _(
         return
 
     data = client.get(f"/repos/{repo}")
+
+    if is_json_mode():
+        output(data)
+        return
 
     rich.print(f"[bold]{data['full_name']}[/bold]")
     if data.get("description"):

@@ -3,7 +3,7 @@ from typing import Annotated
 import rich
 from rich.markup import escape
 
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import is_json_mode, output, require_client
 from xclif import Option, command
 
 
@@ -15,6 +15,10 @@ def _(
     client = require_client()
 
     user = client.get(f"/users/{username}" if username else "/user")
+
+    if is_json_mode():
+        output(user)
+        return
 
     rich.print(f"[bold]{user['login']}[/bold]")
     if user.get("full_name"):

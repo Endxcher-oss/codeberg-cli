@@ -1,10 +1,9 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -29,13 +28,16 @@ def _(
         rich.print(f"[dim]No labels in {repo}.[/dim]")
         return
 
-    table = Table("#", "Name", "Color", "Description")
+    rows = []
+    json_rows = []
     for label in labels:
         color = label.get("color", "ffffff")
-        table.add_row(
-            str(label["id"]),
-            f"[bold #{color} on #{color}]  [/bold #{color} on #{color}] {label['name']}",
-            f"#{color}",
-            label.get("description", "") or "",
-        )
-    rich.print(table)
+        rows.append((str(label["id"]), f"#{color} {label['name']}", f"#{color}", label.get("description", "") or ""))
+        json_rows.append({
+            "id": label["id"],
+            "name": label["name"],
+            "color": f"#{color}",
+            "description": label.get("description", ""),
+        })
+
+    print_table(["#", "Name", "Color", "Description"], rows, json_data=json_rows)

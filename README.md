@@ -68,25 +68,134 @@ cb config set base_url "https://git.example.com/api/v1"  # Self-hosted Forgejo
 
 ## Comparison
 
-| | **cb** | **fj** (forgejo-cli) | **berg** (codeberg-cli) |
-|---|---|---|---|
-| Language | Python | Rust | Rust |
-| Multi-instance | Yes (configurable via `cb config set base_url`) | Any Forgejo instance | Yes |
-| Issues | create, list, view, close, reopen, comment, edit | open, edit, comment, close | yes |
-| Pull requests | create, list, view, merge, checkout, close, comment, edit | create, merge | yes |
-| Releases | create, list, view, upload | publish | — |
-| Repos | create, list, clone, view, fork, delete, star, unstar | create, edit, star, watch | yes |
-| Labels | create, list, delete | — | yes |
-| Milestones | create, list | — | yes |
-| Notifications | list | — | yes |
-| User profiles | view | search, keys | — |
-| Raw API | `cb api GET /path` | — | — |
-| Config management | `cb config get/set/path` | — | `berg config` |
-| AGit PRs (no-fork) | — | yes | — |
-| Org/team mgmt | — | yes | — |
-| Install | `pip install codeberg-cli` | prebuilt binaries | `cargo install codeberg-cli` |
+Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 2026.*
 
-**Choose `fj`** if you self-host Forgejo or need org/team management or Actions workflows. **Choose `berg`** if you want your tools to be written in Rust. **Choose `cb`** if you want a minimal, readable Python CLI — it's the only one that uploads release assets, the only one with a raw API command, and the most fully-featured for everyday issue/PR/repo workflows. We will be actively working on making ours the most feature complete, just open an issue!
+| | **cb** (this) | **fj** (forgejo-cli) | **berg** (codeberg-cli) | **tea** (gitea/tea) | **gcli** |
+|---|---|---|---|---|---|
+| Language | Python | Rust | Rust | Go | C |
+| Version | v0.2.0 | v0.5.0 | v0.5.1 | v0.13.0 | v2.11.0 |
+| Install | `pip install codeberg-cli` | prebuilt binaries/Cargo | `cargo install codeberg-cli` | `brew install tea` | `brew install gcli` |
+| Multi-instance | `cb config set base_url` | `-H <instance>` | `BERG_BASE_URL` | `tea login add` | `-t forgejo` |
+
+### Issues
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | ✅ | ✅ | ✅ | ✅ |
+| List | ✅ | ✅ | ✅ | ✅ | ✅ |
+| View | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Close | ✅ | ✅ | ✅ | ✅ | — |
+| Reopen | ✅ | — | ✅ | ✅ | — |
+| Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Edit | ✅ | — | ✅ | ✅ | — |
+| Delete | — | — | — | — | — |
+| Pin/Unpin | — | — | — | ✅ | — |
+| Search | — | ✅ | — | ✅ | — |
+| Attachments | — | — | — | ✅ | — |
+| Labels (manage on issue) | — | — | — | ✅ | — |
+| Reactions | — | — | — | — | — |
+| Subscriptions | — | — | — | ✅ | — |
+| Tracked times | — | — | — | — | ✅ |
+| Dependencies | — | — | — | — | — |
+| Deadline | — | — | — | ✅ | — |
+| Templates | — | ✅ | — | — | — |
+
+### Pull Requests
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | ✅ | ✅ | ✅ | ✅ |
+| List | ✅ | ✅ | ✅ | ✅ | ✅ |
+| View | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Merge | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Close | ✅ | — | ✅ | ✅ | — |
+| Reopen | — | — | ✅ | ✅ | — |
+| Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Edit | ✅ | — | ✅ | ✅ | — |
+| Checkout | ✅ | — | ✅ | ✅ | ✅ |
+| Commits | — | — | — | ✅ | — |
+| Files/changed | — | — | — | ✅ | — |
+| Reviews | — | ✅ | — | ✅ | ✅ |
+| Diff/Patch | — | — | — | ✅ | — |
+| Update branch | — | — | — | ✅ | — |
+| AGit (no-fork) | — | ✅ | — | — | — |
+| CI status | — | ✅ | — | — | — |
+| Templates | — | ✅ | — | — | — |
+| Auto-merge | — | — | — | ✅ | — |
+
+### Releases
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | ✅ | ✅ | ✅ | ✅ |
+| List | ✅ | ✅ | ✅ | ✅ | ✅ |
+| View | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Upload assets | ✅ | — | ✅ | — | ✅ |
+| Delete | — | — | — | ✅ | ✅ |
+| Edit | — | — | — | ✅ | — |
+| Latest | — | — | — | ✅ | — |
+| By tag | — | — | — | ✅ | — |
+
+### Repositories
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | ✅ | ✅ | ✅ | ✅ |
+| List | ✅ | ✅ | ✅ | ✅ | ✅ |
+| View | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Clone | ✅ | — | ✅ | ✅ | — |
+| Fork | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Delete | ✅ | — | ✅ | ✅ | — |
+| Star | ✅ | ✅ | ✅ | ✅ | — |
+| Unstar | ✅ | — | ✅ | ✅ | — |
+| Edit | — | ✅ | — | ✅ | — |
+| Migrate/Mirror | — | ✅ | — | ✅ | — |
+| Branches | — | — | — | ✅ | — |
+| Topics | — | — | — | ✅ | — |
+| Hooks | — | — | — | ✅ | — |
+| Archive | — | — | — | ✅ | — |
+| Transfer | — | — | — | ✅ | — |
+| Wikis | — | — | — | ✅ | — |
+| Push mirrors | — | — | — | ✅ | — |
+| Search | — | — | ✅ | — | — |
+
+### Labels
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | — | ✅ | ✅ | ✅ |
+| List | ✅ | — | ✅ | ✅ | ✅ |
+| Delete | ✅ | — | ✅ | ✅ | — |
+| Edit | — | — | — | ✅ | — |
+
+### Milestones
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Create | ✅ | — | ✅ | ✅ | — |
+| List | ✅ | — | ✅ | ✅ | ✅ |
+| View | — | — | — | ✅ | — |
+| Delete | — | — | — | ✅ | — |
+| Edit | — | — | — | ✅ | — |
+
+### Notifications
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| List | ✅ | — | ✅ | ✅ | ✅ |
+| Mark read | — | — | — | ✅ | — |
+| Thread details | — | — | — | ✅ | — |
+| Per-repo | — | — | — | ✅ | — |
+
+### Extra
+| | **cb** | **fj** | **berg** | **tea** | **gcli** |
+|---|---|---|---|---|---|
+| Raw API | ✅ | — | ✅ | — | ✅ |
+| User profiles | ✅ | ✅ | — | — | — |
+| SSH keys | — | ✅ | — | ✅ | ✅ |
+| GPG keys | — | ✅ | — | — | — |
+| Org/team mgmt | ✅ | ✅ | — | ✅ | — |
+| Forgejo Actions | ✅ | ✅ | — | — | — |
+| Shell completions | ✅ (auto via xclif) | ✅ | ✅ | ✅ | — |
+| JSON output | ✅ (via `--json`) | — | ✅ | ✅ | — |
+| Non-interactive | auto (no prompts) | — | ✅ | ✅ | — |
+| Config management | ✅ | — | ✅ | — | — |
+| Web browser flag | on view commands | — | — | ✅ | — |
+
+**`cb`** is the most feature-complete everyday Forgejo CLI — it ties with `fj` for Actions and org support while offering unique features like release asset uploads, raw API access, and `--json` output on every command. Built in Python with [Xclif](https://xclif.readthedocs.io) for a clean, hackable codebase. If something's missing, open an issue!
 
 ## License
 

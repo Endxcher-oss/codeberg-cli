@@ -1,10 +1,9 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -29,14 +28,18 @@ def _(
         rich.print(f"[dim]No releases in {repo}.[/dim]")
         return
 
-    table = Table("Tag", "Title", "Type", "Assets")
+    rows = []
+    json_rows = []
     for r in releases:
-        release_type = "[yellow]draft[/yellow]" if r.get("draft") else "[cyan]prerelease[/cyan]" if r.get("prerelease") else "[green]release[/green]"
-        table.add_row(
-            r["tag_name"],
-            r.get("name", ""),
-            release_type,
-            str(len(r.get("assets", []))),
-        )
-    rich.print(table)
+        release_type = "draft" if r.get("draft") else "prerelease" if r.get("prerelease") else "release"
+        rows.append((r["tag_name"], r.get("name", ""), release_type, str(len(r.get("assets", [])))))
+        json_rows.append({
+            "tag_name": r["tag_name"],
+            "name": r.get("name", ""),
+            "type": release_type,
+            "assets": len(r.get("assets", [])),
+            "created_at": r.get("created_at", ""),
+        })
+
+    print_table(["Tag", "Title", "Type", "Assets"], rows, json_data=json_rows)
 

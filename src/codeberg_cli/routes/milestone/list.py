@@ -1,10 +1,9 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -30,17 +29,18 @@ def _(
         rich.print(f"[dim]No {state} milestones in {repo}.[/dim]")
         return
 
-    table = Table("#", "Title", "State", "Open / Closed", "Due Date")
+    rows = []
+    json_rows = []
     for ms in milestones:
-        state_color = "green" if ms["state"] == "open" else "red"
-        due = ms.get("due_on", "") or ""
-        if due:
-            due = due[:10]
-        table.add_row(
-            str(ms["id"]),
-            ms["title"],
-            f"[{state_color}]{ms['state']}[/{state_color}]",
-            f"{ms.get('open_issues', 0)} / {ms.get('closed_issues', 0)}",
-            due,
-        )
-    rich.print(table)
+        due = (ms.get("due_on") or "")[:10]
+        rows.append((str(ms["id"]), ms["title"], ms["state"], f"{ms.get('open_issues', 0)} / {ms.get('closed_issues', 0)}", due))
+        json_rows.append({
+            "id": ms["id"],
+            "title": ms["title"],
+            "state": ms["state"],
+            "open_issues": ms.get("open_issues", 0),
+            "closed_issues": ms.get("closed_issues", 0),
+            "due_on": due,
+        })
+
+    print_table(["#", "Title", "State", "Open / Closed", "Due Date"], rows, json_data=json_rows)

@@ -4,7 +4,7 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import get_web_base_url, require_client
+from codeberg_cli.helpers import get_web_base_url, is_json_mode, output, require_client
 from xclif import Arg, Option, command
 
 
@@ -30,6 +30,10 @@ def _(
 
     issue = client.get(f"/repos/{repo}/issues/{id}")
     comments = client.get(f"/repos/{repo}/issues/{id}/comments")
+
+    if is_json_mode():
+        output({"issue": issue, "comments": comments})
+        return
 
     state_color = "green" if issue["state"] == "open" else "red"
     rich.print(f"[bold]#{issue['number']}[/bold] [bold]{issue['title']}[/bold]")

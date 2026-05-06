@@ -1,9 +1,8 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -25,14 +24,19 @@ def _(
         rich.print("[dim]No notifications.[/dim]")
         return
 
-    table = Table("ID", "Type", "Subject", "Repo")
+    rows = []
+    json_rows = []
     for n in notifications:
         subject = n.get("subject", {})
         repo = n.get("repository", {})
-        table.add_row(
-            str(n["id"]),
-            subject.get("type", ""),
-            subject.get("title", ""),
-            repo.get("full_name", ""),
-        )
-    rich.print(table)
+        rows.append((str(n["id"]), subject.get("type", ""), subject.get("title", ""), repo.get("full_name", "")))
+        json_rows.append({
+            "id": n["id"],
+            "type": subject.get("type", ""),
+            "title": subject.get("title", ""),
+            "repo": repo.get("full_name", ""),
+            "unread": n.get("unread", False),
+            "updated_at": n.get("updated_at", ""),
+        })
+
+    print_table(["ID", "Type", "Subject", "Repo"], rows, json_data=json_rows)

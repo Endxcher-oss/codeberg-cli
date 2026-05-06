@@ -4,7 +4,7 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import get_web_base_url, require_client
+from codeberg_cli.helpers import get_web_base_url, is_json_mode, output, require_client
 from xclif import Arg, Option, command
 
 
@@ -28,6 +28,10 @@ def _(
 
     if web:
         webbrowser.open(release.get("html_url", f"{get_web_base_url()}/{repo}/releases/tag/{release['tag_name']}"))
+        return
+
+    if is_json_mode():
+        output(release)
         return
 
     rich.print(f"[bold]{release.get('name', release['tag_name'])}[/bold]")

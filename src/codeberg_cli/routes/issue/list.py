@@ -1,10 +1,9 @@
 from typing import Annotated
 
 import rich
-from rich.table import Table
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import require_client
+from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
@@ -35,15 +34,21 @@ def _(
         rich.print(f"[dim]No {state} issues in {repo}.[/dim]")
         return
 
-    table = Table("#", "Title", "Author", "Labels")
+    rows = []
+    json_rows = []
     for issue in issues:
         labels_str = ", ".join(l["name"] for l in (issue.get("labels") or []))
-        table.add_row(
-            str(issue["number"]),
-            issue["title"],
-            issue["user"]["login"],
-            labels_str,
-        )
-    rich.print(table)
+        rows.append((str(issue["number"]), issue["title"], issue["user"]["login"], labels_str))
+        json_rows.append({
+            "number": issue["number"],
+            "title": issue["title"],
+            "author": issue["user"]["login"],
+            "state": issue.get("state"),
+            "labels": [l["name"] for l in (issue.get("labels") or [])],
+            "created_at": issue.get("created_at"),
+            "updated_at": issue.get("updated_at"),
+        })
+
+    print_table(["#", "Title", "Author", "Labels"], rows, json_data=json_rows)
 
 

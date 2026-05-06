@@ -4,7 +4,7 @@ from typing import Annotated
 import rich
 
 from codeberg_cli.git import infer_repo
-from codeberg_cli.helpers import get_web_base_url, require_client
+from codeberg_cli.helpers import get_web_base_url, is_json_mode, output, require_client
 from xclif import Arg, Option, command
 
 
@@ -29,6 +29,10 @@ def _(
         return
 
     pr = client.get(f"/repos/{repo}/pulls/{id}")
+
+    if is_json_mode():
+        output(pr)
+        return
 
     state_color = "green" if pr["state"] == "open" else "red"
     merged = "[bold magenta]MERGED[/bold magenta] " if pr.get("merged") else ""
