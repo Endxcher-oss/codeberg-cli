@@ -7,13 +7,13 @@ from codeberg_cli.helpers import require_client
 from xclif import Arg, Option, command
 
 
-@command("label-add")
+@command("remove")
 def _(
     id: Annotated[int, Arg(description="Issue number")],
-    label: Annotated[str, Arg(description="Label name")],
+    label: Annotated[str, Arg(description="Label identifier")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
-    """Add a label to an issue."""
+    """Remove a label from an issue."""
     client = require_client()
 
     if not repo:
@@ -23,5 +23,5 @@ def _(
             return 1
         repo = inferred
 
-    client.post(f"/repos/{repo}/issues/{id}/labels", data={"labels": [label]})
-    rich.print(f"[bold green]Added label[/bold green] \"{label}\" to issue #{id} in {repo}")
+    client.delete(f"/repos/{repo}/issues/{id}/labels/{label}")
+    rich.print(f"[bold green]Removed label[/bold green] \"{label}\" from issue #{id} in {repo}")

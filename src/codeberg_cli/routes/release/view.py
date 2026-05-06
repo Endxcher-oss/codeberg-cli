@@ -10,7 +10,7 @@ from xclif import Arg, Option, command
 
 @command("view")
 def _(
-    id: Annotated[int, Arg(description="Release ID")],
+    id: Annotated[str, Arg(description="Release ID or tag name")],
     web: Annotated[bool, Option(description="Open in browser", name="web")] = False,
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",
 ) -> None:
@@ -24,7 +24,10 @@ def _(
             return 1
         repo = inferred
 
-    release = client.get(f"/repos/{repo}/releases/{id}")
+    if id.isdigit():
+        release = client.get(f"/repos/{repo}/releases/{id}")
+    else:
+        release = client.get(f"/repos/{repo}/releases/tags/{id}")
 
     if web:
         webbrowser.open(release.get("html_url", f"{get_web_base_url()}/{repo}/releases/tag/{release['tag_name']}"))
