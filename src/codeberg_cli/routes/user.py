@@ -7,7 +7,7 @@ from codeberg_cli.helpers import is_json_mode, output, require_client
 from xclif import Option, command
 
 
-@command("view")
+@command("user")
 def _(
     username: Annotated[str, Option(description="Username (defaults to authenticated user)", name="username")] = "",
 ) -> None:

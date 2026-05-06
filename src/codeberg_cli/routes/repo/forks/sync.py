@@ -7,7 +7,7 @@ from codeberg_cli.helpers import require_client
 from xclif import Option, command
 
 
-@command("sync-fork")
+@command("sync")
 def _(
     repo: Annotated[str, Option(description="Repository in owner/repo format")] = "",
     branch: Annotated[str, Option(description="Branch to sync")] = "",

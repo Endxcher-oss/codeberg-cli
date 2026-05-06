@@ -6,7 +6,7 @@ from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
 
-@command("list", "ls")
+@command("notifications")
 def _(
     limit: Annotated[int, Option(description="Maximum notifications to show", name="limit")] = 30,
     all: Annotated[bool, Option(description="Show all notifications, not just unread", name="all")] = False,

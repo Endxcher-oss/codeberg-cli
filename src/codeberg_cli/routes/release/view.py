@@ -24,7 +24,9 @@ def _(
             return 1
         repo = inferred
 
-    if id.isdigit():
+    if id == "latest":
+        release = client.get(f"/repos/{repo}/releases/latest")
+    elif id.isdigit():
         release = client.get(f"/repos/{repo}/releases/{id}")
     else:
         release = client.get(f"/repos/{repo}/releases/tags/{id}")

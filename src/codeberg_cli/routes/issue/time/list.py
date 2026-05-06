@@ -7,7 +7,7 @@ from codeberg_cli.helpers import print_table, require_client
 from xclif import Arg, Option, command
 
 
-@command("time")
+@command("list")
 def _(
     id: Annotated[int, Arg(description="Issue number")],
     repo: Annotated[str, Option(description="Repository (owner/repo)", name="repo")] = "",

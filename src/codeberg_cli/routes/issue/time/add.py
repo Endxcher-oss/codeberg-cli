@@ -7,7 +7,7 @@ from codeberg_cli.helpers import require_client
 from xclif import Arg, Option, command
 
 
-@command("time-add")
+@command("add")
 def _(
     id: Annotated[int, Arg(description="Issue number")],
     time: Annotated[str, Arg(description="Time to add (e.g. 1h30m)")],
