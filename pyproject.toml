@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Software Development :: Version Control :: Git",
 ]
 dependencies = [
-    "xclif>=0.4.3",
+    "xclif>=0.5.1",
     "httpx",
     "tomlkit",
     "platformdirs",

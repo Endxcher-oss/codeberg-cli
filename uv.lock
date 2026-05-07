@@ -46,7 +46,7 @@ requires-dist = [
     { name = "httpx" },
     { name = "platformdirs" },
     { name = "tomlkit" },
-    { name = "xclif", specifier = ">=0.4.3" },
+    { name = "xclif", specifier = ">=0.5.1" },
 ]
 
 [package.metadata.requires-dev]
