@@ -75,7 +75,6 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | | **cb** (this) | **fj** (forgejo-cli) | **berg** (codeberg-cli) | **tea** (gitea/tea) | **gcli** |
 |---|---|---|---|---|---|
 | Language | Python | Rust | Rust | Go | C |
-| Version | v0.2.0 | v0.5.0 | v0.5.1 | v0.13.0 | v2.11.0 |
 | Install | `pip install codeberg-cli` | prebuilt binaries/Cargo | `cargo install codeberg-cli` | `brew install tea` | `brew install gcli` |
 | Multi-instance | `cb config set base_url` | `-H <instance>` | `BERG_BASE_URL` | `tea login add` | `-t forgejo` |
 
