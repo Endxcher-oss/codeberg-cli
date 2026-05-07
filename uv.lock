@@ -46,7 +46,7 @@ requires-dist = [
     { name = "httpx" },
     { name = "platformdirs" },
     { name = "tomlkit" },
-    { name = "xclif", directory = "/Users/bryanhu/Developer/current/XClif/xclif" },
+    { name = "xclif", specifier = ">=0.4.3" },
 ]
 
 [package.metadata.requires-dev]
@@ -239,33 +239,13 @@ wheels = [
 [[package]]
 name = "xclif"
 version = "0.5.1"
-source = { directory = "/Users/bryanhu/Developer/current/XClif/xclif" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "platformdirs" },
     { name = "rich" },
     { name = "tomlkit" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=1.27.0" },
-    { name = "platformdirs", specifier = ">=4.0" },
-    { name = "rich", specifier = ">=14.0.0" },
-    { name = "tomlkit", specifier = ">=0.13" },
-]
-provides-extras = ["mcp"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "click", specifier = ">=8.3.1" },
-    { name = "mcp", specifier = ">=1.27.0" },
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "pytest-cov", specifier = ">=7.0.0" },
-    { name = "typer", specifier = ">=0.24.1" },
-]
-docs = [
-    { name = "furo", specifier = ">=2024.1.29" },
-    { name = "myst-parser", specifier = ">=3.0" },
-    { name = "sphinx", specifier = ">=8.0" },
-    { name = "sphinx-autobuild", specifier = ">=2024.0.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/83/45/6e9a9eea9a954a943eaf78965e3e7ef14eeb1e8a8651d168d912a30f635d/xclif-0.5.1.tar.gz", hash = "sha256:ff5fe11fc5d1ba26d57a88a8568bf928c1ce112e9653743d9957bb9bbf7f380e", size = 165138, upload-time = "2026-05-05T20:41:37.257Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4e/cd/d5cf6e3b341ed89eeff34be761e3115a48ac677138ab9c333debd36340ef/xclif-0.5.1-py3-none-any.whl", hash = "sha256:d151e197bcf97e743d84058346f6807d6ca1decc0843c363c6f75868dc635da1", size = 37375, upload-time = "2026-05-05T20:41:35.771Z" },
 ]
