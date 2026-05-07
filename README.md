@@ -70,6 +70,8 @@ cb config set base_url "https://git.example.com/api/v1"  # Self-hosted Forgejo
 
 Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 2026.*
 
+TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
+
 | | **cb** (this) | **fj** (forgejo-cli) | **berg** (codeberg-cli) | **tea** (gitea/tea) | **gcli** |
 |---|---|---|---|---|---|
 | Language | Python | Rust | Rust | Go | C |
@@ -200,7 +202,7 @@ Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 20
 | Config management | ✅ | — | ✅ | — | — |
 | Web browser flag | on view commands | — | — | ✅ | — |
 
-**`cb` is the most feature-complete Forgejo CLI** — by a wide margin. It dominates on repo management (branches, topics, languages, tags, commits, contents, collaborators, search, archive, transfer, watch/unwatch, sync-fork, migrate), issues (delete, pin, labels, search, subscribe, tracked times), PRs (diff, commits, files, reopen, update), releases (delete, edit, latest, by-tag), and extras (Actions, org/team management, `--json` on every command, raw API, release uploads). Built in Python with [Xclif](https://xclif.readthedocs.io) for a clean, hackable codebase. If something's missing, open an issue!
+Built in Python with [Xclif](https://xclif.readthedocs.io) for a clean, hackable codebase. If something's missing, open an issue!
 
 ## License
 
