@@ -84,18 +84,18 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | Create | ✅ | ✅ | ✅ | ✅ | ✅ |
 | List | ✅ | ✅ | ✅ | ✅ | ✅ |
 | View | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Close | ✅ | ✅ | ✅ | ✅ | — |
-| Reopen | ✅ | — | ✅ | ✅ | — |
+| Close | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reopen | ✅ | — | ✅ | ✅ | ✅ |
 | Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Edit | ✅ | — | ✅ | ✅ | — |
+| Edit | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Delete | ✅ | — | — | — | — |
 | Pin/Unpin | ✅ | — | — | ✅ | — |
 | Search | ✅ | ✅ | — | ✅ | — |
 | Attachments | — | — | — | ✅ | — |
-| Labels (manage on issue) | ✅ | — | — | ✅ | — |
+| Labels (manage on issue) | ✅ | — | — | ✅ | ✅ |
 | Reactions | — | — | — | — | — |
 | Subscriptions | ✅ | — | — | ✅ | — |
-| Tracked times | ✅ | — | — | — | ✅ |
+| Tracked times | ✅ | — | — | ✅ | ✅ |
 | Dependencies | — | — | — | — | — |
 | Deadline | — | — | — | ✅ | — |
 | Templates | — | ✅ | — | — | — |
@@ -107,16 +107,16 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | List | ✅ | ✅ | ✅ | ✅ | ✅ |
 | View | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Merge | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Close | ✅ | — | ✅ | ✅ | — |
-| Reopen | ✅ | — | ✅ | ✅ | — |
+| Close | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reopen | ✅ | — | ✅ | ✅ | ✅ |
 | Comment | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Edit | ✅ | — | ✅ | ✅ | — |
-| Checkout | ✅ | — | ✅ | ✅ | ✅ |
-| Commits | ✅ | — | — | ✅ | — |
-| Files/changed | ✅ | — | — | ✅ | — |
+| Edit | ✅ | ✅ | ✅ | ✅ | — |
+| Checkout | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Commits | ✅ | ✅ | — | — | ✅ |
+| Files/changed | ✅ | ✅ | — | — | — |
 | Reviews | — | ✅ | — | ✅ | ✅ |
-| Diff/Patch | ✅ | — | — | ✅ | — |
-| Update branch | ✅ | — | — | ✅ | — |
+| Diff/Patch | ✅ | ✅ | — | — | ✅ |
+| Update branch | ✅ | — | — | — | — |
 | AGit (no-fork) | — | ✅ | — | — | — |
 | CI status | — | ✅ | — | — | — |
 | Templates | — | ✅ | — | — | — |
@@ -127,7 +127,7 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 |---|---|---|---|---|---|
 | Create | ✅ | ✅ | ✅ | ✅ | ✅ |
 | List | ✅ | ✅ | ✅ | ✅ | ✅ |
-| View | ✅ | ✅ | ✅ | ✅ | ✅ |
+| View | ✅ | ✅ | ✅ | ✅ | — |
 | Upload assets | ✅ | — | ✅ | — | ✅ |
 | Delete | ✅ | — | — | ✅ | ✅ |
 | Edit | ✅ | — | — | ✅ | — |
@@ -140,12 +140,12 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | Create | ✅ | ✅ | ✅ | ✅ | ✅ |
 | List | ✅ | ✅ | ✅ | ✅ | ✅ |
 | View | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Clone | ✅ | — | ✅ | ✅ | — |
+| Clone | ✅ | ✅ | ✅ | ✅ | — |
 | Fork | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Delete | ✅ | — | ✅ | ✅ | — |
 | Star | ✅ | ✅ | ✅ | ✅ | — |
-| Unstar | ✅ | — | ✅ | ✅ | — |
-| Watch/Unwatch | ✅ | ✅ | — | ✅ | — |
+| Unstar | ✅ | ✅ | ✅ | ✅ | — |
+| Watch/Unwatch | ✅ | — | — | ✅ | — |
 | Edit | ✅ | ✅ | — | ✅ | — |
 | Migrate/Mirror | ✅ | ✅ | — | ✅ | — |
 | Branches | ✅ | — | — | ✅ | — |
@@ -183,7 +183,7 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 |---|---|---|---|---|---|
 | List | ✅ | — | ✅ | ✅ | ✅ |
 | Mark read | — | — | — | ✅ | — |
-| Thread details | — | — | — | ✅ | — |
+| Thread details | — | — | — | — | — |
 | Per-repo | — | — | — | ✅ | — |
 
 ### Extra
