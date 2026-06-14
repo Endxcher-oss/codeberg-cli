@@ -1,6 +1,6 @@
 [project]
 name = "codeberg-cli"
-version = "0.4.2"
+version = "0.5.0"
 description = "A Forgejo CLI — works with Codeberg and any Forgejo instance"
 readme = "README.md"
 license = "MIT"
