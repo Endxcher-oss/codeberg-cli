@@ -23,3 +23,27 @@ def test_pr_checkout_has_alias():
 def test_pr_list_has_alias():
     from codeberg_cli.routes.pr.list import _ as cmd
     assert "ls" in cmd.aliases
+
+
+def test_pr_review_commands_are_commands():
+    from codeberg_cli.routes.pr.review import _ as review_cmd
+    from codeberg_cli.routes.pr.reviews import _ as reviews_cmd
+    from codeberg_cli.routes.pr.status import _ as status_cmd
+
+    for cmd in [review_cmd, reviews_cmd, status_cmd]:
+        assert isinstance(cmd, Command)
+
+
+def test_pr_review_name():
+    from codeberg_cli.routes.pr.review import _ as cmd
+    assert cmd.name == "review"
+
+
+def test_pr_reviews_name():
+    from codeberg_cli.routes.pr.reviews import _ as cmd
+    assert cmd.name == "reviews"
+
+
+def test_pr_status_name():
+    from codeberg_cli.routes.pr.status import _ as cmd
+    assert cmd.name == "status"
