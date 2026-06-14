@@ -68,7 +68,7 @@ cb config set base_url "https://git.example.com/api/v1"  # Self-hosted Forgejo
 
 ## Comparison
 
-Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: May 2026.*
+Here's how `cb` stacks up against other Forgejo CLI tools. *Last updated: June 2026.*
 
 TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 
@@ -91,12 +91,12 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | Delete | ✅ | — | — | — | — |
 | Pin/Unpin | ✅ | — | — | ✅ | — |
 | Search | ✅ | ✅ | — | ✅ | — |
-| Attachments | — | — | — | ✅ | — |
+| Attachments | ✅ | — | — | ✅ | — |
 | Labels (manage on issue) | ✅ | — | — | ✅ | ✅ |
-| Reactions | — | — | — | — | — |
+| Reactions | ✅ | — | — | — | — |
 | Subscriptions | ✅ | — | — | ✅ | — |
 | Tracked times | ✅ | — | — | ✅ | ✅ |
-| Dependencies | — | — | — | — | — |
+| Dependencies | ✅ | — | — | — | — |
 | Deadline | — | — | — | ✅ | — |
 | Templates | — | ✅ | — | — | — |
 
@@ -114,11 +114,11 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | Checkout | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Commits | ✅ | ✅ | — | — | ✅ |
 | Files/changed | ✅ | ✅ | — | — | — |
-| Reviews | — | ✅ | — | ✅ | ✅ |
+| Reviews | ✅ | ✅ | — | ✅ | ✅ |
 | Diff/Patch | ✅ | ✅ | — | — | ✅ |
 | Update branch | ✅ | — | — | — | — |
 | AGit (no-fork) | — | ✅ | — | — | — |
-| CI status | — | ✅ | — | — | — |
+| CI status | ✅ | ✅ | — | — | — |
 | Templates | — | ✅ | — | — | — |
 | Auto-merge | — | — | — | ✅ | — |
 
@@ -151,14 +151,14 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | Branches | ✅ | — | — | ✅ | — |
 | Topics | ✅ | — | — | ✅ | — |
 | Languages | ✅ | — | — | — | — |
-| Hooks | — | — | — | ✅ | — |
+| Hooks | ✅ | — | — | ✅ | — |
 | Archive | ✅ | — | — | ✅ | — |
 | Commits | ✅ | — | — | — | — |
 | Contents | ✅ | — | — | ✅ | — |
 | Collaborators | ✅ | — | — | ✅ | — |
 | Transfer | ✅ | — | — | ✅ | — |
-| Wikis | — | — | — | ✅ | — |
-| Push mirrors | — | — | — | ✅ | — |
+| Wikis | ✅ | — | — | ✅ | — |
+| Push mirrors | ✅ | — | — | ✅ | — |
 | Search | ✅ | — | — | ✅ | — |
 
 ### Labels
@@ -182,17 +182,17 @@ TL;DR: **`cb` is the most feature-complete Forgejo CLI** — by a wide margin.
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
 |---|---|---|---|---|---|
 | List | ✅ | — | ✅ | ✅ | ✅ |
-| Mark read | — | — | — | ✅ | — |
-| Thread details | — | — | — | — | — |
-| Per-repo | — | — | — | ✅ | — |
+| Mark read | ✅ | — | — | ✅ | — |
+| Thread details | ✅ | — | — | — | — |
+| Per-repo | ✅ | — | — | ✅ | — |
 
 ### Extra
 | | **cb** | **fj** | **berg** | **tea** | **gcli** |
 |---|---|---|---|---|---|
 | Raw API | ✅ | — | ✅ | — | ✅ |
 | User profiles | ✅ | ✅ | — | — | — |
-| SSH keys | — | ✅ | — | ✅ | ✅ |
-| GPG keys | — | ✅ | — | — | — |
+| SSH keys | ✅ | ✅ | — | ✅ | ✅ |
+| GPG keys | ✅ | ✅ | — | — | — |
 | Org/team mgmt | ✅ | ✅ | — | ✅ | — |
 | Forgejo Actions | ✅ | ✅ | — | — | — |
 | Shell completions | ✅ (auto via xclif) | ✅ | ✅ | ✅ | — |
