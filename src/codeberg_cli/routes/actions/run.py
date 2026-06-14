@@ -24,7 +24,18 @@ def _(
             return 1
         repo = inferred
 
-    run = client.get(f"/repos/{repo}/actions/runs/{run_id}")
+    from codeberg_cli.client import ClientError
+    from xclif.errors import UsageError
+
+    try:
+        run = client.get(f"/repos/{repo}/actions/runs/{run_id}")
+    except ClientError as exc:
+        if exc.status_code == 404:
+            raise UsageError(
+                f"No run #{run_id} found in {repo}.",
+                hint="Check the run ID with 'cb actions runs', or Actions may be disabled for this repository.",
+            ) from exc
+        raise
 
     if is_json_mode():
         output(run)

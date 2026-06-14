@@ -23,9 +23,20 @@ def _(
             return 1
         repo = inferred
 
-    client.post(
-        f"/repos/{repo}/actions/workflows/{workflow}/dispatches",
-        data={"ref": ref},
-        action="Dispatching workflow",
-    )
+    from codeberg_cli.client import ClientError
+    from xclif.errors import UsageError
+
+    try:
+        client.post(
+            f"/repos/{repo}/actions/workflows/{workflow}/dispatches",
+            data={"ref": ref},
+            action="Dispatching workflow",
+        )
+    except ClientError as exc:
+        if exc.status_code == 404:
+            raise UsageError(
+                f"No workflow {workflow!r} found in {repo}.",
+                hint="List workflows with 'cb actions workflows', or Actions may be disabled for this repository.",
+            ) from exc
+        raise
     rich.print(f"[green]Dispatched {workflow} on {ref} in {repo}.[/green]")

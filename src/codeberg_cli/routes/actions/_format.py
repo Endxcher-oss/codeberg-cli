@@ -1,4 +1,27 @@
-from typing import Any
+from typing import Any, Callable, TypeVar
+
+from codeberg_cli.client import ClientError
+from xclif.errors import UsageError
+
+T = TypeVar("T")
+
+
+def actions_request(repo: str, call: Callable[[], T]) -> T:
+    """Run an Actions API *call*, turning a 404 into a clear message.
+
+    Forgejo returns 404 for Actions endpoints when Actions is not enabled on
+    the repository (or the repo does not exist), which is otherwise surfaced as
+    an opaque ``404 The target couldn't be found.`` traceback.
+    """
+    try:
+        return call()
+    except ClientError as exc:
+        if exc.status_code == 404:
+            raise UsageError(
+                f"No Actions found for {repo}.",
+                hint="Actions may be disabled for this repository, or the repository may not exist.",
+            ) from exc
+        raise
 
 
 def _first(run: dict[str, Any], *keys: str, default: str = "") -> Any:

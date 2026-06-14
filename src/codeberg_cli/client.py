@@ -16,6 +16,10 @@ _VERBS = {
 class ClientError(RuntimeError):
     """Raised when the API returns a non-2xx status."""
 
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def _response_error_message(response: httpx.Response) -> str:
     if not response.text:
@@ -52,7 +56,12 @@ class Client:
         raw = raw.rstrip("/")
         if not raw.endswith("/api/v1"):
             raw += "/api/v1"
-        self._client = httpx.Client(base_url=raw, headers=headers, timeout=30.0)
+        self._client = httpx.Client(
+            base_url=raw,
+            headers=headers,
+            timeout=30.0,
+            follow_redirects=True,
+        )
 
     @property
     def base_url(self) -> str:
@@ -99,7 +108,9 @@ class Client:
             response = self._client.request(method, path, **kwargs)
         if not response.is_success:
             msg = _response_error_message(response)
-            raise ClientError(f"{response.status_code} {msg}")
+            raise ClientError(
+                f"{response.status_code} {msg}", status_code=response.status_code
+            )
         if response.status_code == 204:
             return None
         return response.json()

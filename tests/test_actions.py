@@ -143,3 +143,54 @@ def test_actions_workflows_handles_missing_workflow_dir(httpx_mock, capsys, tmp_
     cmd.execute(["--repo", "owner/repo"])
     captured = capsys.readouterr()
     assert "No workflows in owner/repo." in captured.out
+
+
+def test_actions_runs_404_raises_clear_error(httpx_mock, capsys, tmp_path, monkeypatch):
+    """A 404 (Actions disabled) becomes a clean message, not a traceback."""
+    _login(monkeypatch, tmp_path)
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/repos/owner/repo/actions/runs?limit=20&page=1",
+        status_code=404,
+        json={"message": "The target couldn't be found."},
+    )
+
+    from codeberg_cli.routes.actions.runs import _ as cmd
+
+    rc = cmd.execute(["--repo", "owner/repo"])
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert "No Actions found for owner/repo." in captured.err
+    assert "Actions may be disabled" in captured.err
+
+
+def test_actions_run_404_raises_clear_error(httpx_mock, capsys, tmp_path, monkeypatch):
+    _login(monkeypatch, tmp_path)
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/repos/owner/repo/actions/runs/999",
+        status_code=404,
+        json={"message": "The target couldn't be found."},
+    )
+
+    from codeberg_cli.routes.actions.run import _ as cmd
+
+    rc = cmd.execute(["999", "--repo", "owner/repo"])
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert "No run #999 found in owner/repo." in captured.err
+
+
+def test_actions_dispatch_404_raises_clear_error(httpx_mock, capsys, tmp_path, monkeypatch):
+    _login(monkeypatch, tmp_path)
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/repos/owner/repo/actions/workflows/ci.yml/dispatches",
+        status_code=404,
+        json={"message": "The target couldn't be found."},
+        method="POST",
+    )
+
+    from codeberg_cli.routes.actions.dispatch import _ as cmd
+
+    rc = cmd.execute(["ci.yml", "--repo", "owner/repo"])
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert "No workflow 'ci.yml' found in owner/repo." in captured.err

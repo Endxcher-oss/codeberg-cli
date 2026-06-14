@@ -49,6 +49,34 @@ def test_client_error_with_non_json_body(httpx_mock):
     assert str(exc.value) == "502 Bad Gateway"
 
 
+def test_client_error_exposes_status_code(httpx_mock):
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/user",
+        status_code=404,
+        json={"message": "not found"},
+    )
+    client = Client(token="t")
+    with pytest.raises(ClientError) as exc:
+        client.get("/user")
+    assert exc.value.status_code == 404
+
+
+def test_client_follows_redirects(httpx_mock):
+    """A 301 (e.g. a renamed repo) is followed to the final location."""
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/repos/owner/old-name",
+        status_code=301,
+        headers={"Location": "https://codeberg.org/api/v1/repos/owner/new-name"},
+    )
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/repos/owner/new-name",
+        json={"full_name": "owner/new-name"},
+    )
+    client = Client(token="t")
+    result = client.get("/repos/owner/old-name")
+    assert result == {"full_name": "owner/new-name"}
+
+
 def test_client_no_auth(httpx_mock):
     """Client without token can still be created."""
     httpx_mock.add_response(url="https://codeberg.org/api/v1/version", json={"version": "1.22"})

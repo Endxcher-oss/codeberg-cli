@@ -34,7 +34,7 @@ def _(
             action="Fetching workflow files",
         )
     except ClientError as exc:
-        if str(exc).startswith("404 "):
+        if exc.status_code == 404:
             rich.print(f"[dim]No workflows in {repo}.[/dim]")
             return
         raise

@@ -6,7 +6,7 @@ from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
-from codeberg_cli.routes.actions._format import list_runs, normalize_run
+from codeberg_cli.routes.actions._format import actions_request, list_runs, normalize_run
 
 
 @command("runs")
@@ -24,7 +24,10 @@ def _(
             return 1
         repo = inferred
 
-    response = client.get(f"/repos/{repo}/actions/runs", params={"limit": limit, "page": 1})
+    response = actions_request(
+        repo,
+        lambda: client.get(f"/repos/{repo}/actions/runs", params={"limit": limit, "page": 1}),
+    )
     runs = list_runs(response)
 
     if not runs:
