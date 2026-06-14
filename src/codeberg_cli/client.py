@@ -84,9 +84,13 @@ class Client:
         return self._request("PATCH", path, json=data, action=action)
 
     def put(
-        self, path: str, data: dict | None = None, action: str | None = None
+        self,
+        path: str,
+        data: dict | None = None,
+        params: dict | None = None,
+        action: str | None = None,
     ) -> dict | list:
-        return self._request("PUT", path, json=data, action=action)
+        return self._request("PUT", path, json=data, params=params, action=action)
 
     def delete(self, path: str, action: str | None = None) -> None:
         self._request("DELETE", path, action=action)
