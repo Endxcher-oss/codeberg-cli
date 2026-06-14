@@ -37,6 +37,18 @@ def test_client_error(httpx_mock):
     assert "401" in str(exc.value)
 
 
+def test_client_error_with_non_json_body(httpx_mock):
+    httpx_mock.add_response(
+        url="https://codeberg.org/api/v1/user",
+        status_code=502,
+        text="Bad Gateway",
+    )
+    client = Client(token="bad")
+    with pytest.raises(ClientError) as exc:
+        client.get("/user")
+    assert str(exc.value) == "502 Bad Gateway"
+
+
 def test_client_no_auth(httpx_mock):
     """Client without token can still be created."""
     httpx_mock.add_response(url="https://codeberg.org/api/v1/version", json={"version": "1.22"})
