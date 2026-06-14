@@ -6,6 +6,8 @@ from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import is_json_mode, output, require_client
 from xclif import Arg, Option, command
 
+from codeberg_cli.routes.actions._format import normalize_run
+
 
 @command("run")
 def _(
@@ -28,13 +30,16 @@ def _(
         output(run)
         return
 
-    rich.print(f"[bold]Run #{run['id']}:[/bold] {run['display_title']}")
-    rich.print(f"  Status:      {run.get('status', '?')}")
-    rich.print(f"  Conclusion:  {run.get('conclusion', 'N/A')}")
-    rich.print(f"  Event:       {run.get('event', '?')}")
-    rich.print(f"  Branch:      {run.get('head_branch', '?')}")
-    rich.print(f"  Commit:      {run.get('head_sha', '?')[:12]}")
-    rich.print(f"  Created:     {run.get('created_at', '?')}")
-    rich.print(f"  Updated:     {run.get('updated_at', '?')}")
-    if run.get("url"):
-        rich.print(f"  URL:         {run['url']}")
+    normalized = normalize_run(run)
+    commit = normalized["commit"] or "?"
+
+    rich.print(f"[bold]Run #{normalized['id']}:[/bold] {normalized['title']}")
+    rich.print(f"  Status:      {normalized['status']}")
+    rich.print(f"  Event:       {normalized['event']}")
+    rich.print(f"  Workflow:    {normalized['workflow_id'] or '?'}")
+    rich.print(f"  Ref:         {normalized['ref'] or '?'}")
+    rich.print(f"  Commit:      {commit[:12]}")
+    rich.print(f"  Created:     {normalized['created'] or '?'}")
+    rich.print(f"  Updated:     {normalized['updated'] or '?'}")
+    if normalized["html_url"]:
+        rich.print(f"  URL:         {normalized['html_url']}")

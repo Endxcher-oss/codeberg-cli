@@ -17,6 +17,24 @@ class ClientError(RuntimeError):
     """Raised when the API returns a non-2xx status."""
 
 
+def _response_error_message(response: httpx.Response) -> str:
+    if not response.text:
+        return response.reason_phrase or "unknown error"
+
+    try:
+        payload = response.json()
+    except ValueError:
+        return response.text.strip() or response.reason_phrase or "unknown error"
+
+    if isinstance(payload, dict):
+        for key in ("message", "error", "detail"):
+            message = payload.get(key)
+            if message:
+                return str(message)
+
+    return response.text.strip() or response.reason_phrase or "unknown error"
+
+
 class Client:
     """HTTP client for the Codeberg API."""
 
@@ -80,11 +98,7 @@ class Client:
         with Status(f"{label}..."):
             response = self._client.request(method, path, **kwargs)
         if not response.is_success:
-            msg = (
-                response.json().get("message", "unknown error")
-                if response.text
-                else "unknown error"
-            )
+            msg = _response_error_message(response)
             raise ClientError(f"{response.status_code} {msg}")
         if response.status_code == 204:
             return None

@@ -6,6 +6,8 @@ from codeberg_cli.git import infer_repo
 from codeberg_cli.helpers import print_table, require_client
 from xclif import Option, command
 
+from codeberg_cli.routes.actions._format import list_runs, normalize_run
+
 
 @command("runs")
 def _(
@@ -22,7 +24,8 @@ def _(
             return 1
         repo = inferred
 
-    runs = client.get(f"/repos/{repo}/actions/runs", params={"limit": limit, "page": 1})
+    response = client.get(f"/repos/{repo}/actions/runs", params={"limit": limit, "page": 1})
+    runs = list_runs(response)
 
     if not runs:
         rich.print(f"[dim]No action runs in {repo}.[/dim]")
@@ -31,19 +34,14 @@ def _(
     rows = []
     json_rows = []
     for run in runs:
-        status = run.get("status", "?")
-        conclusion = run.get("conclusion", "")
-        label = f"{status}" if not conclusion else f"{conclusion}"
-        rows.append((str(run["id"]), run["display_title"][:72], label, run["event"]))
-        json_rows.append({
-            "id": run["id"],
-            "title": run["display_title"],
-            "status": status,
-            "conclusion": conclusion,
-            "event": run["event"],
-            "created_at": run.get("created_at", ""),
-            "head_branch": run.get("head_branch", ""),
-        })
+        normalized = normalize_run(run)
+        rows.append((
+            str(normalized["id"]),
+            normalized["title"][:72],
+            normalized["status"],
+            normalized["event"],
+        ))
+        json_rows.append(normalized)
 
     print_table(
         ["ID", "Title", "Status", "Event"],
